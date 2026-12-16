@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-US" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lesson 1: You Have 1 Frame — Density Labs</title>
+<meta name="description" content="Free Lesson 1 from Eric McClellan (Density Labs): You Have 1 Frame." />
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          tuna: "#22272e",
+          cinder: "#1c2128",
+          pearl: "#1e2028",
+          gun: "#2d333b",
+          storm: "#676d89",
+          manatee: "#9596a9",
+          metal: "#c5c7d3",
+          haze: "#f6f8fa",
+          flare: {
+            DEFAULT: "#f2b83d",
+            dim: "#c99a34",
+            bright: "#ffd876"
+          }
+        },
+        fontFamily: {
+          display: ['"Oswald"', 'ui-sans-serif', 'sans-serif'],
+          sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  html, body { background: #1c2128; }
+  .font-display { font-weight: 700; letter-spacing: -0.005em; }
+  .eyebrow { font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.25em; }
+  .bg-noise {
+    background-image: radial-gradient(circle at 20% 15%, rgba(242,184,61,0.06), transparent 45%),
+                       radial-gradient(circle at 80% 0%, rgba(255,255,255,0.04), transparent 40%);
+  }
+  ::selection { background: #f2b83d; color: #1c2128; }
+</style>
+</head>
+
+<body class="bg-cinder text-metal font-sans antialiased min-h-screen flex flex-col">
+
+<!-- MINIMAL HEADER (No distracting nav links so traffic stays focused on the lesson) -->
+<header class="bg-cinder/90 backdrop-blur border-b border-white/5">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="eyebrow text-xs text-haze tracking-[0.25em]">DENSITY<span class="text-flare">·</span>LABS</a>
+    <span class="eyebrow text-[11px] text-flare tracking-[0.2em]">FREE TRAINING</span>
+  </div>
+</header>
+
+<main class="flex-1 bg-noise px-4 sm:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24">
+  <div class="max-w-4xl mx-auto">
+
+    <!-- LESSON TITLE -->
+    <div class="text-center mb-8 sm:mb-10">
+      <p class="eyebrow text-flare text-xs sm:text-sm mb-3">LESSON 01 · FREE ACCESS</p>
+      <h1 class="font-display text-4xl sm:text-6xl leading-[1.05] text-haze">
+        You Have 1 Frame
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-manatee max-w-xl mx-auto leading-relaxed">
+        Watch the training below, then answer the 3 quick questions underneath so I can send you the right next step.
+      </p>
+    </div>
+
+    <!-- RESPONSIVE WISTIA VIDEO CONTAINER -->
+    <div class="bg-tuna border border-white/10 rounded-2xl p-2 sm:p-3 shadow-2xl mb-10 sm:mb-14">
+      <div class="rounded-xl overflow-hidden">
+        <script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/pbzbzbe5og.js" async type="module"></script><style>wistia-player[media-id='pbzbzbe5og']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/pbzbzbe5og/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="pbzbzbe5og" aspect="1.7777777777777777"></wistia-player>
+      </div>
+    </div>
+
+    <!-- SURVEY EMBED (EXACTLY AS PROVIDED) -->
+    <!-- Lesson survey embed. Paste this whole block into a "custom HTML / embed code" element under the video.
+         Responses go to a Google Sheet: set SURVEY_ENDPOINT below to your Apps Script web-app URL (see README.md). -->
+    <div id="vx-survey">
+    <style>
+    #vx-survey{--y:#FFD600;--ink:#111;--mut:#6b6b6b;--line:#e4e4e4;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);max-width:640px;margin:32px auto;padding:0 16px;box-sizing:border-box}
+    #vx-survey *{box-sizing:border-box}
+    #vx-survey .vx-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+    #vx-survey h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+    #vx-survey .vx-sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+    #vx-survey fieldset{border:0;margin:0 0 22px;padding:0}
+    #vx-survey legend{font-weight:700;font-size:17px;margin-bottom:10px;padding:0}
+    #vx-survey .vx-num{display:inline-block;background:var(--y);color:#000;border-radius:6px;font-size:13px;font-weight:800;width:22px;height:22px;line-height:22px;text-align:center;margin-right:8px;vertical-align:1px}
+    #vx-survey label.vx-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;cursor:pointer;font-size:15px;transition:border-color .15s,background .15s}
+    #vx-survey label.vx-opt:hover{border-color:#bdbdbd}
+    #vx-survey input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid #9a9a9a;border-radius:50%;margin:0;flex:none;display:grid;place-content:center}
+    #vx-survey input[type=radio]:checked{border-color:#000}
+    #vx-survey input[type=radio]:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:#000}
+    #vx-survey label.vx-opt:has(input:checked){border-color:#000;background:#fffbe0}
+    #vx-survey .vx-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+    #vx-survey input[type=text],#vx-survey input[type=email]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font-size:15px;font-family:inherit}
+    #vx-survey input:focus{outline:none;border-color:#000}
+    #vx-survey button{width:100%;border:0;border-radius:12px;background:#000;color:#fff;font-weight:800;font-size:16px;padding:15px;cursor:pointer;letter-spacing:.02em}
+    #vx-survey button:disabled{opacity:.5;cursor:default}
+    #vx-survey .vx-err{color:#c62828;font-size:14px;margin:10px 0 0;min-height:1em}
+    #vx-survey .vx-done{text-align:center;padding:24px 8px}
+    #vx-survey .vx-done b{display:block;font-size:24px;margin-bottom:6px}
+    @media (max-width:520px){#vx-survey .vx-row{grid-template-columns:1fr}#vx-survey h2{font-size:22px}}
+    </style>
+    <div class="vx-card">
+      <form id="vx-form" novalidate>
+        <h2>Want help going viral?</h2>
+        <p class="vx-sub">Three quick questions. I read every answer and get back to you.</p>
+
+        <fieldset><legend><span class="vx-num">1</span>What's your biggest challenge right now?</legend>
+          <label class="vx-opt"><input type="radio" name="challenge" value="Business: need more attention for my brand">I'm a business and need more attention for my brand</label>
+          <label class="vx-opt"><input type="radio" name="challenge" value="Creator: want to grow my account">I'm a creator and want to grow my account</label>
+          <label class="vx-opt"><input type="radio" name="challenge" value="Just curious, love to learn">I'm just curious and I love to learn</label>
+        </fieldset>
+
+        <fieldset><legend><span class="vx-num">2</span>What's your current team size?</legend>
+          <label class="vx-opt"><input type="radio" name="team" value="Just me">Just me</label>
+          <label class="vx-opt"><input type="radio" name="team" value="Less than 10">Less than 10 people</label>
+          <label class="vx-opt"><input type="radio" name="team" value="More than 10">More than 10 people</label>
+        </fieldset>
+
+        <fieldset><legend><span class="vx-num">3</span>What kind of help would fit you best?</legend>
+          <label class="vx-opt"><input type="radio" name="help" value="Hands-on 1-on-1">Hands-on 1-on-1 help growing my brand</label>
+          <label class="vx-opt"><input type="radio" name="help" value="Group mentorship, self-paced">Group mentorship, self-paced</label>
+          <label class="vx-opt"><input type="radio" name="help" value="Just exploring">Just exploring</label>
+        </fieldset>
+
+        <div class="vx-row">
+          <input type="text" name="name" placeholder="Your name" autocomplete="name">
+          <input type="email" name="email" placeholder="Email (so I can get back to you)" autocomplete="email">
+        </div>
+        <button type="submit">Send</button>
+        <p class="vx-err" id="vx-err"></p>
+      </form>
+      <div class="vx-done" id="vx-done" hidden><b>Got it. Thank you!</b>I'll be in touch. Remember: you have one frame.</div>
+    </div>
+    <script>
+    (function(){
+      var SURVEY_ENDPOINT = "https://script.google.com/macros/s/AKfycbx4RH9P76IIybL_wADM0wiMXdvU6fLmJYlyT6CALEamAG6O3qijsafmeHooNrxhejPm/exec";
+      var LESSON = "Lesson 1: You Have 1 Frame";
+      var f = document.getElementById('vx-form'), err = document.getElementById('vx-err');
+      f.addEventListener('submit', function(e){
+        e.preventDefault(); err.textContent = '';
+        var d = new FormData(f);
+        if (!d.get('challenge') || !d.get('team') || !d.get('help')) { err.textContent = 'Please answer all three questions.'; return; }
+        var em = (d.get('email') || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { err.textContent = 'Please add a valid email so I can reply.'; return; }
+        d.append('lesson', LESSON); d.append('page', location.href);
+        var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Sending…';
+        fetch(SURVEY_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
+          .then(function(){ f.hidden = true; document.getElementById('vx-done').hidden = false; })
+          .catch(function(){ btn.disabled = false; btn.textContent = 'Send'; err.textContent = "Couldn't send. Check your connection and try again."; });
+      });
+    })();
+    </script>
+    </div>
+
+  </div>
+</main>
+
+<!-- MINIMAL FOOTER -->
+<footer class="bg-cinder border-t border-white/5 px-5 sm:px-8 py-8">
+  <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <p class="eyebrow text-storm text-xs tracking-[0.2em]">DENSITY LABS · LOS ANGELES, CA</p>
+    <p class="text-xs text-storm">© 2026 Density Labs. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
