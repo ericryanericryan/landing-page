@@ -17,19 +17,12 @@
     theme: {
       extend: {
         colors: {
-          tuna: "#22272e",
-          cinder: "#1c2128",
-          pearl: "#1e2028",
-          gun: "#2d333b",
-          storm: "#676d89",
-          manatee: "#9596a9",
-          metal: "#c5c7d3",
-          haze: "#f6f8fa",
-          flare: {
-            DEFAULT: "#f2b83d",
-            dim: "#c99a34",
-            bright: "#ffd876"
-          }
+          paper: "#f8f8f5",
+          shade: "#eeeee9",
+          ink: "#111111",
+          body: "#3d3d3d",
+          mute: "#5f5f5f",
+          marker: "#ffd600"
         },
         fontFamily: {
           display: ['"Oswald"', 'ui-sans-serif', 'sans-serif'],
@@ -42,43 +35,40 @@
 </script>
 
 <style>
-  html, body { background: #1c2128; }
+  html, body { background: #f8f8f5; }
   .font-display { font-weight: 700; letter-spacing: -0.005em; }
   .eyebrow { font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.25em; }
-  .bg-noise {
-    background-image: radial-gradient(circle at 20% 15%, rgba(242,184,61,0.06), transparent 45%),
-                       radial-gradient(circle at 80% 0%, rgba(255,255,255,0.04), transparent 40%);
-  }
-  ::selection { background: #f2b83d; color: #1c2128; }
+  ::selection { background: #ffd600; color: #111111; }
+  .mark { background: linear-gradient(transparent 8%, #ffd600 8%, #ffd600 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 </style>
 </head>
 
-<body class="bg-cinder text-metal font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-paper text-body font-sans antialiased min-h-screen flex flex-col">
 
 <!-- MINIMAL HEADER (No distracting nav links so traffic stays focused on the lesson) -->
-<header class="bg-cinder/90 backdrop-blur border-b border-white/5">
+<header class="bg-paper/90 backdrop-blur border-b border-ink/10">
   <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-    <a href="/" class="eyebrow text-xs text-haze tracking-[0.25em]">DENSITY<span class="text-flare">·</span>LABS</a>
-    <span class="eyebrow text-[11px] text-flare tracking-[0.2em]">FREE TRAINING</span>
+    <a href="/" class="eyebrow text-xs text-ink tracking-[0.25em]">DENSITY<span class="text-ink">·</span>LABS</a>
+    <span class="eyebrow text-[11px] text-ink tracking-[0.2em]">FREE TRAINING</span>
   </div>
 </header>
 
-<main class="flex-1 bg-noise px-4 sm:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24">
+<main class="flex-1 px-4 sm:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24">
   <div class="max-w-4xl mx-auto">
 
     <!-- LESSON TITLE -->
     <div class="text-center mb-8 sm:mb-10">
-      <p class="eyebrow text-flare text-xs sm:text-sm mb-3">LESSON 01 · FREE ACCESS</p>
-      <h1 class="font-display text-4xl sm:text-6xl leading-[1.05] text-haze">
-        Going Viral pt. 1: </br>You Have 1 Frame
+      <p class="eyebrow text-ink text-xs sm:text-sm mb-3">LESSON 01 · FREE ACCESS</p>
+      <h1 class="font-display text-4xl sm:text-6xl leading-[1.05] text-ink">
+        Going Viral pt. 1: <br />You Have 1 Frame
       </h1>
-      <p class="mt-4 text-base sm:text-lg text-manatee max-w-xl mx-auto leading-relaxed">
+      <p class="mt-4 text-base sm:text-lg text-body max-w-xl mx-auto leading-relaxed">
         Watch the training below, then answer the 3 quick questions underneath so I can send you the right next step.
       </p>
     </div>
 
     <!-- RESPONSIVE WISTIA VIDEO CONTAINER -->
-    <div class="bg-tuna border border-white/10 rounded-2xl p-2 sm:p-3 shadow-2xl mb-10 sm:mb-14">
+    <div class="bg-shade border border-ink/20 rounded-2xl p-2 sm:p-3 shadow-2xl mb-10 sm:mb-14">
       <div class="rounded-xl overflow-hidden">
         <script src="https://fast.wistia.com/player.js" async></script><script src="https://fast.wistia.com/embed/pbzbzbe5og.js" async type="module"></script><style>wistia-player[media-id='pbzbzbe5og']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/pbzbzbe5og/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="pbzbzbe5og" aspect="1.7777777777777777"></wistia-player>
       </div>
@@ -170,10 +160,10 @@
 </main>
 
 <!-- MINIMAL FOOTER -->
-<footer class="bg-cinder border-t border-white/5 px-5 sm:px-8 py-8">
+<footer class="bg-paper border-t border-ink/10 px-5 sm:px-8 py-8">
   <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-    <p class="eyebrow text-storm text-xs tracking-[0.2em]">DENSITY LABS · LOS ANGELES, CA</p>
-    <p class="text-xs text-storm">© 2026 Density Labs. All rights reserved.</p>
+    <p class="eyebrow text-mute text-xs tracking-[0.2em]">DENSITY LABS · LOS ANGELES, CA</p>
+    <p class="text-xs text-mute">© 2026 Density Labs. All rights reserved.</p>
   </div>
 </footer>
 
