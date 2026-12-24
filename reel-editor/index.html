@@ -29,11 +29,13 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fe0;outline-offset:3p
 .clock p{margin:0 0 5px;font-weight:600;font-size:15px;color:var(--ink);line-height:1.2}
 .t{display:flex;gap:12px}.t div{text-align:center}.t b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;color:var(--ink);min-width:1.1em;font-variant-numeric:tabular-nums}.t small{font-size:13px;line-height:1.3;color:var(--mute)}
 .fine{font-size:14px;color:var(--mute);margin:16px 0 0}
-.vid{display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#f6f3ec;position:relative;box-shadow:10px 10px 0 var(--ink)}
-.vid img{width:100%}
-.vid span{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:13px 18px;font:600 clamp(20px,2vw,26px)/1 Oswald,sans-serif;text-align:left}
-.vid i{width:42px;height:42px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}.vid i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--ink);margin-left:4px}
-.vid em{margin-left:auto;font:500 14px "IBM Plex Sans",sans-serif;color:#cfcfca}
+.vid{position:relative;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.vid button{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:flex;align-items:flex-end;padding:clamp(12px,1.6vw,20px)}.vid button:focus-visible{outline-offset:-6px}
+.vid button::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/.55))}
+.vid button span{position:relative;display:inline-flex;align-items:center;gap:12px;background:var(--y);color:var(--ink);border-radius:999px;padding:8px 20px 8px 8px;font:700 clamp(17px,1.5vw,20px)/1 "IBM Plex Sans",sans-serif}
+.vid button:hover span{background:#ffe14d}.vid small{font-size:.8em;font-weight:500}
+.vid i{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}.vid i::after{content:"";border:solid transparent;border-width:8px 0 8px 14px;border-left-color:var(--y);margin-left:4px}
 .tape{background:#e4e4df;color:#4c4c47;border-block:1px solid var(--line);text-align:center}
 .tape p{margin-block:0;padding-block:15px;font:600 clamp(18px,1.9vw,25px)/1.3 Oswald,sans-serif;text-wrap:balance}
 .me{background:var(--ink);color:#fff}.me .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
@@ -72,7 +74,7 @@ h3{font-size:clamp(26px,2.6vw,36px)}.row p,.more p{margin:12px 0 0;max-width:46c
 .need{background:var(--paper);border-radius:14px;padding:clamp(22px,3vw,34px)}.need h3{font-size:26px}.need ul{margin:14px 0 0;padding:0;list-style:none}.need li{padding:10px 0;border-top:1px solid var(--line);line-height:1.45}.need li:first-child{border:0}.need b{color:var(--ink)}
 footer{padding:28px 0;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
-@media(max-width:860px){.me .w,.pain .w{grid-template-columns:minmax(0,1fr)}.me img{width:calc(100% - 12px);margin-left:12px;aspect-ratio:1;object-fit:cover;object-position:50% 20%}.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}.vid em{display:none}}
+@media(max-width:860px){.me .w,.pain .w{grid-template-columns:minmax(0,1fr)}.me img{width:calc(100% - 12px);margin-left:12px;aspect-ratio:1;object-fit:cover;object-position:50% 20%}.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}}
 @media(max-width:560px){.lines s{display:block}.stick{display:block;position:fixed;z-index:5;inset:auto 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}.stick.on{transform:none}.stick form{margin:0}.xmas .stick .btn{padding-block:15px}footer{padding-bottom:104px}.more{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.buy form{width:100%}.styles{gap:8px}.styles figcaption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#word.swap{animation:none}.flake{animation:none;transform:translateY(var(--y0))}html{scroll-behavior:auto}}
 </style></head><body>
@@ -85,7 +87,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
   <div class="buy"><form method="post" action="/api/checkout"><button class="btn" data-buy>Buy now</button></form><div class="clock"></div></div>
   <p class="fine">AI Video Editor uses paid Claude on your Mac.</p>
  </div>
- <div><p class="claim"><b>How it works</b></p><div class="vid" id="watch"><img src="/reel-editor/panel.jpg" alt="The AI Video Editor control panel with three styles to choose from"></div></div>
+ <div><p class="claim"><b>How it works</b></p><div class="vid" id="watch"><video src="/reel-editor/how-it-works.mp4" poster="/reel-editor/video-cover.jpg" width="1920" height="1080" preload="none" playsinline controls></video><button type="button" hidden><span><i></i>Watch it work <small>2 min</small></span></button></div></div>
 </div>
 <div class="tape"><p class="w">1B+ views of viral knowledge in 1 AI video editor</p></div>
 <section class="me"><div class="w"><img src="/reel-editor/eric.jpg" width="1000" height="1198" loading="lazy" alt="Eric McClellan at his desk, smiling"><div><h2><span>1 billion+</span> views, built into your editor</h2><blockquote>I’ve generated over 1 billion views for myself and my clients and I’ve coached hundreds of business owners on getting the attention they deserve. And I’ve used that knowledge to make this editor as easy to use as possible.</blockquote><p class="who"><b>Eric McClellan</b>, Density Labs</p></div></div></section>
@@ -126,5 +128,7 @@ const seen=new Set(),stick=document.getElementById('stick'),first=document.query
 const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));const on=!seen.size&&first.getBoundingClientRect().bottom<0;stick.classList.toggle('on',on);stick.inert=!on});
 document.querySelectorAll('main [data-buy]').forEach(b=>io.observe(b));
 if(new URLSearchParams(location.search).get('checkout')==='error'){const e=document.getElementById('err');e.hidden=false;addEventListener('load',()=>e.scrollIntoView({block:'center',behavior:'instant'}))}
-// When the "Watch it work" video is ready, replace the picture inside #watch with it.
+// Without scripts the normal video controls show; with them, one big button starts it.
+{const v=document.querySelector('#watch video'),b=document.querySelector('#watch button');v.controls=false;b.hidden=false;
+b.onclick=()=>{b.hidden=true;v.controls=true;v.focus();v.play().catch(()=>{})};v.onended=()=>{v.load();v.controls=false;b.hidden=false}}
 }</script></body></html>
