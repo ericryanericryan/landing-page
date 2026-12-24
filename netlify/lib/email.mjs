@@ -25,7 +25,7 @@ ${step('Open the Claude desktop app on your Mac. You can get it at <a href="http
 ${step('Click the <b>Code</b> tab and choose your <b>Downloads</b> folder.')}
 ${step(`Paste this message and send it:<br><span style="display:block;margin-top:10px;background:#fff;border:1px solid #d6d6cf;border-radius:8px;padding:13px 15px">${esc(SETUP)}</span>`)}
 ${step('Click <b>Allow</b> when asked.')}
-${step('Follow the guide that opens in your browser.')}
+${step('Let Claude guide you. A progress bar opens in your browser during setup. When it’s done, Claude helps you make your first reel.')}
 </ol>
 ${p(after)}${p('Eric')}<p style="margin:28px 0 0;font-size:11px"><a href="${esc(policy)}" style="color:#666">Support and refund policy</a></p></div></body></html>`,
     textContent: `${hi}
@@ -46,7 +46,7 @@ ${SETUP}
 
 5. Click Allow when asked.
 
-6. Follow the guide that opens in your browser.
+6. Let Claude guide you. A progress bar opens in your browser during setup. When it’s done, Claude helps you make your first reel.
 
 ${after}
 
