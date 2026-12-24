@@ -28,6 +28,7 @@ test('sale price before the deadline, regular after, whatever the browser sends'
     const r = await checkout(new Request(url('/api/checkout?price=1'), { method: 'POST', body: 'price=free&quantity=0' }), d);
     assert.equal(r.status, 303); assert.equal(r.headers.get('location'), 'https://checkout.stripe.com/x');
     assert.deepEqual(d.calls[0].line_items, [{ price: want, quantity: 1 }]);
+    assert.deepEqual(d.calls[0].excluded_payment_method_types, ['us_bank_account']);
   }
 });
 test('no matching price means no checkout', async () => {

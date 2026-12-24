@@ -41,6 +41,8 @@ export async function checkout(req, { stripe, prices, now, mode }) {
       mode: 'payment',
       line_items: [{ price: price.id, quantity: 1 }],
       metadata: { product: PRODUCT },
+      // Bank payments take days to clear, so no instant download. Still on in Stripe for consulting.
+      excluded_payment_method_types: ['us_bank_account'],
       expires_at: Math.floor(now() / 1000) + 3600,
       success_url: `${origin}${PAGE}thanks/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${PAGE}`,
