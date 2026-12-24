@@ -29,14 +29,14 @@ export function liveDeps(context) {
   };
 }
 
-export async function checkout(req, { stripe, prices, now }) {
+export async function checkout(req, { stripe, prices, now, mode }) {
   const origin = new URL(req.url).origin;
   try {
     // The browser sends nothing we use: the server alone decides product, quantity and amount.
     const amount = now() < SALE_ENDS ? SALE : REGULAR;
     const found = await Promise.all(prices.map((id) => stripe.prices.retrieve(id)));
     const price = found.find((p) => p.active && p.type === 'one_time' && p.currency === 'usd' && p.unit_amount === amount);
-    if (!price) throw new Error(`No active one-time USD price of ${amount} cents`);
+    if (!price) throw Object.assign(new Error(`No active one-time USD price of ${amount} cents`), { code: 'no_matching_price' });
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: price.id, quantity: 1 }],
@@ -48,7 +48,9 @@ export async function checkout(req, { stripe, prices, now }) {
     return go(session.url);
   } catch (e) {
     console.error('checkout failed:', e.message);
-    return go(`${origin}${PAGE}?checkout=error#buy`);
+    // Test site only: a short reason code (never the message, which can quote part of a key).
+    const why = mode === 'test' ? `&why=${encodeURIComponent([e.type, e.code, e.param, e.statusCode].filter(Boolean).join('.'))}` : '';
+    return go(`${origin}${PAGE}?checkout=error${why}#buy`);
   }
 }
 
