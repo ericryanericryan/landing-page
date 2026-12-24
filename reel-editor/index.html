@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Video Editor: Edit Reels While You Sleep — Density Labs</title>
-<meta name="description" content="Drop in your raw video and get back an edited reel. AI Video Editor runs in Claude on your Mac.">
+<title>AI Video Editor: Make Reels While You Sleep — Density Labs</title>
+<meta name="description" content="Drop in your footage and get back a polished reel. AI Video Editor runs in Claude on your Mac.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -80,10 +80,10 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
 <main>
 <div class="w hero">
  <div>
-  <h1 aria-label="Edit reels while you sleep"><span>Edit reels while you</span><span id="word">Sleep.</span></h1>
-  <p class="sub"><b>Drop in your raw video. Get back an edited reel.</b><br>AI Video Editor runs in Claude on your Mac.</p>
+  <h1 aria-label="Make reels while you sleep"><span>Make reels while you</span><span id="word">Sleep.</span></h1>
+  <p class="sub"><b>Drop in your footage<br>Get back a polished reel</b></p>
   <div class="buy"><form method="post" action="/api/checkout"><button class="btn" data-buy>Buy now</button></form><div class="clock"></div></div>
-  <p class="fine" data-sale>Goes up to $49 on January 1. For Mac, with a paid Claude plan.</p>
+  <p class="fine">AI Video Editor uses paid Claude on your Mac.</p>
  </div>
  <div><p class="claim"><b>How it works</b></p><div class="vid" id="watch"><img src="/reel-editor/panel.jpg" alt="The AI Video Editor control panel with three styles to choose from"></div></div>
 </div>
@@ -118,7 +118,7 @@ const clocks=[...document.querySelectorAll('.clock')];let state;
 const hat='<svg class="hat" viewBox="0 0 48 42" aria-hidden="true"><path d="M7 31C9 14 19 4 30 6c8 1.500 11 9 11.500 18-4-5-7-7-9.500-6 3 4 5 8 5.500 13Z" fill="#e3001b" stroke="#a80014" stroke-width="1"/><rect x="3" y="28" width="39" height="10" rx="5" fill="#fff" stroke="#c9c9c2" stroke-width="1.200"/><circle cx="41.500" cy="25" r="5" fill="#fff" stroke="#c9c9c2" stroke-width="1.200"/></svg>';
 const snow=[[2,17,9,-1,8],[8,10,7,-4,48],[16,13,10,-7,1],[24,9,8,-2,50],[31,15,11,-9,46],[40,10,8,-5,3],[48,13,9,-3,49],[56,9,7.500,-6,2],[64,14,10,-1,47],[72,10,8,-4,4],[80,13,9,-7,48],[87,17,11,-5,6],[94,12,8,-2,40]].map(([x,w,d,o,y])=>`<svg class="flake" aria-hidden="true" viewBox="0 0 24 24" style="left:${x}%;width:${w}px;animation-duration:${d}s;animation-delay:${o}s;--y0:${y}px"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500"/></svg>`).join('');
 clocks.forEach(c=>c.innerHTML='<p>Holiday exclusive ends in'+hat+'</p><div class="t" role="timer" aria-live="off">'+['days','hrs','min','sec'].map(x=>`<div><b></b><small>${x}</small></div>`).join('')+'</div>');
-const tick=()=>{const o=over();if(o!==state){state=o;document.body.classList.toggle('xmas',!o);document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$29</b>'+snow);clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
+const tick=()=>{const o=over();if(o!==state){state=o;document.body.classList.toggle('xmas',!o);document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$29</b>'+snow);clocks.forEach(c=>c.hidden=o);}
  const s=Math.max(0,Math.floor((END-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];clocks.forEach(c=>c.querySelectorAll('b').forEach((b,k)=>b.textContent=String(v[k]).padStart(2,'0')))};
 tick();setInterval(tick,1000);
 // phones: keep a Buy button on screen whenever no other one is showing
