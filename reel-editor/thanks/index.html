@@ -6,17 +6,31 @@
 body{margin:0;background:#f8f8f5;color:#3d3d3d;font:18px/1.6 "IBM Plex Sans",system-ui,sans-serif}
 header{border-bottom:1px solid #d6d6cf;padding:20px clamp(18px,4vw,40px)}header a{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.25em;color:#111;text-decoration:none}
 main{max-width:640px;margin:0 auto;padding:clamp(48px,9vw,110px) 20px}
-h1{font:700 clamp(38px,7vw,60px)/1.1 Oswald,Impact,sans-serif;color:#111;margin:0 0 18px}h1 span{background:#ffd600;padding:0 .14em}
-.btn{display:inline-block;background:#111;color:#fff;border-radius:8px;padding:17px 26px;font-weight:700;font-size:20px;text-decoration:none;margin:14px 0}.btn:hover{background:#333}
-a:focus-visible{outline:3px solid #2f6fe0;outline-offset:3px}[hidden]{display:none!important}.test{background:#ffd600;color:#111;padding:8px 14px;font-weight:600}
+h1{font:700 clamp(38px,7vw,60px)/1.1 Oswald,Impact,sans-serif;color:#111;margin:0 0 18px}h1 span{background:#ffd600;padding:0 .14em;display:inline-block;line-height:1.25;margin-top:.08em}h2{font-size:20px;color:#111;margin:34px 0 8px}ul{margin:0 0 34px;padding-left:22px}ol{list-style:none;counter-reset:n;margin:0 0 34px;padding:0}ol li{counter-increment:n;position:relative;padding:0 0 26px 54px}ol li::before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:#ffd600;color:#111;font-weight:700;line-height:34px;text-align:center}b{color:#111}a{color:#111}.msg{background:#fff;border:1px solid #d6d6cf;border-radius:8px;padding:14px 16px;margin:12px 0 0}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:#111;color:#fff;border-radius:8px;padding:17px 26px;font-weight:700;font-size:20px;text-decoration:none;margin:14px 0}a.btn{color:#fff}.btn:hover{background:#333}
+.copy{font-size:16px;padding:12px 20px;margin-bottom:0}a:focus-visible,button:focus-visible{outline:3px solid #2f6fe0;outline-offset:3px}[hidden]{display:none!important}.test{background:#ffd600;color:#111;padding:8px 14px;font-weight:600}
+@media(max-width:480px){#dl{font-size:17px;padding:15px 18px}}
 </style></head><body>
 <p class="test" id="test" hidden style="margin:0">Test mode. No real money was charged.</p>
 <header><a href="/">DENSITY·LABS</a></header>
-<main aria-live="polite"><h1 id="h">Checking your order…</h1><p id="p">This takes a few seconds.</p><a class="btn" id="dl" hidden>Download AI Video Editor</a><p id="more" hidden>Unzip it, then open <b>Quick Start.html</b> inside the folder. Save this file somewhere safe: the link works for 7 days.<br><br><b>30-day satisfaction guarantee.</b> If you’re not satisfied for any reason, email <a href="mailto:hello@densitylabs.net?subject=AI%20Video%20Editor%20refund">hello@densitylabs.net</a> within 30 days for a full refund. Need help? Use the same address.</p></main>
+<main aria-live="polite"><h1 id="h">Checking your order…</h1><p id="p">This takes a few seconds.</p><div id="steps" hidden>
+<h2>Before you start, you need</h2>
+<ul><li>A Mac</li><li>A paid Claude plan (Pro or higher)</li><li>The Claude desktop app, from <a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">claude.com/download</a></li></ul>
+<ol>
+<li><b>Download the editor.</b> Leave it in your Downloads folder.<br><a class="btn" id="dl">Download AI Video Editor</a></li>
+<li><b>Open the Claude app.</b> Click the <b>Code</b> tab and choose your <b>Downloads</b> folder.</li>
+<li><b>Paste this message and send it:</b><p class="msg" id="msg">Set up the AI Video Editor from my Downloads folder. Unzip it if needed, then follow the setup steps in its CLAUDE.md.</p><button class="btn copy" id="copy" type="button">Copy message</button></li>
+<li><b>Click Allow when asked.</b></li>
+<li><b>Follow the guide that opens in your browser.</b> It shows you how to make your first reel.</li>
+</ol>
+<p>We also emailed you these steps. Your download link works for 7 days, up to 10 downloads.</p>
+<p><b>Need help or a refund?</b> Email <a href="mailto:hello@densitylabs.net?subject=AI%20Video%20Editor">hello@densitylabs.net</a>. You have 30 days to get a full refund for any reason.</p>
+</div></main>
 <script>{
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('session_id')||'';
 const say={processing:['Your payment is processing','Keep this page open. Your download appears here when it clears.'],refunded:['This order was refunded','The download is no longer available.'],expired:['This link has expired','Download links work for 7 days.'],missing:['We couldn’t find that order','Open the link you were sent to right after paying.'],error:['We couldn’t check your order','Refresh this page to try again. You won’t be charged twice.']};
 let tries=0;const check=async()=>{let s='error';try{const r=await fetch('/api/order?session_id='+encodeURIComponent(id));if(r.ok){const j=await r.json();s=j.state;$('test').hidden=!j.test}}catch{}
-if(s==='ready'){$('h').innerHTML='<span>You’re in.</span>';$('p').textContent='Thanks for buying AI Video Editor.';$('dl').href='/api/download?session_id='+encodeURIComponent(id);$('dl').hidden=$('more').hidden=false;return}
+if(s==='ready'){$('h').innerHTML='Your life just got <span>a whole lot easier.</span>';$('p').textContent='Thanks for buying AI Video Editor. Setup takes a few minutes, and Claude does most of it.';$('dl').href='/api/download?session_id='+encodeURIComponent(id);$('steps').hidden=false;return}
 [$('h').textContent,$('p').textContent]=say[s]||say.error;if((s==='processing'||s==='error')&&tries++<40)setTimeout(check,s==='error'?3000:15000)};check();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));$('copy').textContent='Press ⌘C to copy'}setTimeout(()=>$('copy').textContent='Copy message',2500)};
 }</script></body></html>

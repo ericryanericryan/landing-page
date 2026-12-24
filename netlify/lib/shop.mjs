@@ -1,6 +1,7 @@
 // AI Video Editor shop. Keys live in Netlify environment variables, never in this file.
 import Stripe from 'stripe';
 import { getStore } from '@netlify/blobs';
+import { sendBuyerEmail } from './email.mjs';
 
 export const SALE_ENDS = Date.parse('2027-01-01T00:00:00-08:00');
 export const PRODUCT = 'reel-editor';
@@ -24,7 +25,7 @@ export function liveDeps(context) {
   // Test cards must never work on the public site, and preview sites must never charge real cards.
   if ((mode === 'live') !== (context?.deploy?.context === 'production')) throw new Error(`Refusing a ${mode} key in the "${context?.deploy?.context}" deploy context`);
   return {
-    mode, stripe: new Stripe(key), prices: PRICES[mode], webhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+    mode, stripe: new Stripe(key), prices: PRICES[mode], webhookSecret: process.env.STRIPE_WEBHOOK_SECRET, brevoKey: process.env.BREVO_API_KEY,
     store: getStore({ name: 'shop', consistency: 'strong' }), now: Date.now,
   };
 }
@@ -91,7 +92,7 @@ export async function download(req, deps) {
   return new Response(file, { headers: { ...secure, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` } });
 }
 
-export async function webhook(req, { stripe, store, webhookSecret, mode }) {
+export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKey, fetch }) {
   if (!webhookSecret) { console.error('STRIPE_WEBHOOK_SECRET is missing'); return text('Not configured', 500); }
   let event;
   try { event = await stripe.webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature') || '', webhookSecret); }
@@ -101,8 +102,17 @@ export async function webhook(req, { stripe, store, webhookSecret, mode }) {
   // Writes are safe to repeat, because Stripe can deliver the same event more than once.
   if (event.type === 'charge.refunded' && o.refunded && o.payment_intent) await store.set(`${mode}/refunded/${o.payment_intent}`, '1');
   if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)
-      && o.metadata?.product === PRODUCT && o.payment_status === 'paid')
+      && o.metadata?.product === PRODUCT && o.payment_status === 'paid') {
     await store.set(`${mode}/orders/${o.id}`, JSON.stringify({ paid: event.created, amount: o.amount_total }));
+    const sent = `${mode}/emailed/${o.id}`;
+    if (!brevoKey) console.error('BREVO_API_KEY is missing: buyer was not emailed');
+    else if (!(await store.get(sent))) {
+      // An error here makes Stripe deliver the event again later, which retries the email.
+      try { await sendBuyerEmail({ session: o, link: `${new URL(req.url).origin}${PAGE}thanks/?session_id=${o.id}`, mode, brevoKey, fetch }); }
+      catch (e) { console.error('buyer email failed:', e.message); return text('Email failed', 500); }
+      await store.set(sent, '1');
+    }
+  }
   return text('ok');
 }
 

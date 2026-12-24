@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
+import { buyerEmail, firstName, SETUP } from '../netlify/lib/email.mjs';
+import { readFileSync } from 'node:fs';
 import { checkout, download, handler, liveDeps, order, SALE_ENDS, webhook } from '../netlify/lib/shop.mjs';
 
 const real = new Stripe('rk_test_x'), WH = 'whsec_unit_test', ID = 'cs_test_abcdefghij1234567890', T = SALE_ENDS - 864e5;
@@ -77,4 +79,28 @@ test('keys only work in their own deploy context', async () => {
     process.env.STRIPE_SECRET_KEY = k; assert.throws(() => liveDeps(ctx(c)));
     assert.match((await handler(checkout)(new Request(url('/api/checkout'), { method: 'POST' }), ctx(c))).headers.get('location'), /checkout=error/);
   }
+});
+
+const paid = { id: ID, metadata: { product: 'reel-editor' }, payment_status: 'paid', amount_total: 2900, customer_details: { email: 'buyer@example.com', name: 'SARAH JONES' } };
+const mailer = (d, status = 201) => { const sent = []; d.brevoKey = 'k'; d.fetch = async (u, o) => (sent.push({ u, ...JSON.parse(o.body) }), new Response('{}', { status })); return sent; };
+test('a live buyer gets one email with their own order link, even if Stripe repeats the event', async () => {
+  const d = setup({ mode: 'live' }), sent = mailer(d);
+  for (let i = 0; i < 2; i++) assert.equal((await webhook(signed('checkout.session.completed', paid, { livemode: true }), d)).status, 200);
+  assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, [{ email: 'buyer@example.com' }]);
+  assert.match(sent[0].htmlContent, /Hi Sarah,/); assert.ok(sent[0].textContent.includes(`https://shop.test/reel-editor/thanks/?session_id=${ID}`));
+});
+test('test orders only ever email our own inbox', async () => {
+  const d = setup(), sent = mailer(d); await webhook(signed('checkout.session.completed', paid), d);
+  assert.deepEqual(sent[0].to, [{ email: 'hello@densitylabs.net' }]);
+});
+test('unpaid, other products and a missing key send nothing; a failed email is retried', async () => {
+  for (const o of [{ ...paid, payment_status: 'unpaid' }, { ...paid, metadata: {} }]) { const d = setup(), sent = mailer(d); await webhook(signed('checkout.session.completed', o), d); assert.equal(sent.length, 0); }
+  const none = setup(); assert.equal((await webhook(signed('checkout.session.completed', paid), none)).status, 200);
+  const d = setup(); mailer(d, 401); assert.equal((await webhook(signed('checkout.session.completed', paid), d)).status, 500);
+  const again = mailer(d); assert.equal((await webhook(signed('checkout.session.completed', paid), d)).status, 200); assert.equal(again.length, 1);
+});
+test('names are safe, and page and email give the same setup message', () => {
+  assert.equal(firstName('<b>x</b> y'), ''); assert.equal(firstName(null), ''); assert.equal(firstName('jean-luc Picard'), 'Jean-luc'); assert.equal(firstName('McKenna Lee'), 'McKenna');
+  assert.match(buyerEmail({ name: '', link: 'https://x/' }).textContent, /^Hi,/);
+  assert.ok(readFileSync('reel-editor/thanks/index.html', 'utf8').includes(SETUP));
 });
