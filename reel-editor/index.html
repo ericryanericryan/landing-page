@@ -34,12 +34,20 @@ a:focus-visible,button:focus-visible{outline:3px solid #2f6fe0;outline-offset:3p
 .vid span{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:13px 18px;font:600 clamp(20px,2vw,26px)/1 Oswald,sans-serif;text-align:left}
 .vid i{width:42px;height:42px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}.vid i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--ink);margin-left:4px}
 .vid em{margin-left:auto;font:500 14px "IBM Plex Sans",sans-serif;color:#cfcfca}
-.tape{background:var(--y);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
-.tape div{display:inline-flex;animation:run 46s linear infinite;will-change:transform}
-.tape:hover div{animation-play-state:paused}
-.tape p{margin:0;padding:13px 0;font:600 clamp(20px,2vw,27px)/1.2 Oswald,sans-serif}
-.tape s{opacity:.5;font-weight:600;text-decoration-thickness:3px;margin-right:.3em}.tape u{text-decoration:none;margin-right:1.6em}
-@keyframes run{to{transform:translateX(-50%)}}
+.tape{background:#e4e4df;color:#55554f;border-block:1px solid var(--line)}
+.tape div{display:flex;justify-content:space-between;gap:10px 32px;padding-block:15px}
+.tape p{margin:0;font:600 clamp(17px,1.55vw,20px)/1.3 Oswald,sans-serif}
+.tape s{color:#74746d;font-weight:500;text-decoration-thickness:2px;margin-right:.35em}
+.claim{font:700 clamp(22px,2.1vw,29px)/1.2 Oswald,sans-serif;color:var(--ink);margin:0 0 18px;text-wrap:balance}
+/* Christmas look: only while the sale runs */
+.xmas{--red:#f0001c}
+.xmas .btn{background:#e0001a;padding-block:21px;position:relative;overflow:hidden;isolation:isolate}.xmas .btn:hover{background:#bf0016}
+.xmas .btn b{color:#fff;font-size:1.12em}.xmas .btn s{opacity:.85}
+.flake{position:absolute;z-index:-1;top:0;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.75;animation:snow linear infinite}
+@keyframes snow{from{transform:translateY(-24px) rotate(0)}to{transform:translateY(84px) rotate(120deg)}}
+.xmas .clock p{color:var(--red);font-weight:700;font-size:19px;position:relative;width:max-content;padding-right:0;margin-bottom:7px}
+.xmas .t b{color:var(--red)}
+.hat{position:absolute;width:32px;right:-16px;top:-18px;transform:rotate(20deg)}
 section{padding-block:clamp(56px,7vw,104px)}
 h2{font-size:clamp(34px,4.2vw,58px)}
 .lead{font-size:19px;max-width:56ch;margin:16px 0 0}
@@ -58,9 +66,9 @@ h3{font-size:clamp(26px,2.6vw,36px)}.row p,.more p{margin:12px 0 0;max-width:46c
 .need{background:var(--paper);border-radius:14px;padding:clamp(22px,3vw,34px)}.need h3{font-size:26px}.need ul{margin:14px 0 0;padding:0;list-style:none}.need li{padding:10px 0;border-top:1px solid var(--line);line-height:1.45}.need li:first-child{border:0}.need b{color:var(--ink)}
 footer{padding:28px 0;font-size:14px;color:var(--mute)}
 [hidden]{display:none!important}
-@media(max-width:860px){.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}.vid em{display:none}}
+@media(max-width:860px){.tape div{flex-direction:column}.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}.vid em{display:none}}
 @media(max-width:560px){.more{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.buy form{width:100%}.styles{gap:8px}.styles figcaption{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.tape div,#word.swap{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){#word.swap{animation:none}.flake{animation:none;transform:translateY(var(--y0))}html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="/">DENSITY·LABS</a><a href="#buy">Buy now</a></div></header>
 <main>
@@ -71,9 +79,9 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
   <div class="buy"><form method="post" action="/api/checkout"><button class="btn" data-buy>Buy now</button></form><div class="clock"></div></div>
   <p class="fine" data-sale>Goes up to $49 on January 1. For Mac, with a paid Claude plan.</p>
  </div>
- <div class="vid" id="watch"><img src="/reel-editor/panel.jpg" alt="The Reel Editor control panel with three styles to choose from"></div>
+ <div><p class="claim">1B+ views of viral expertise in a brand new AI editor</p><div class="vid" id="watch"><img src="/reel-editor/panel.jpg" alt="The Reel Editor control panel with three styles to choose from"></div></div>
 </div>
-<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<div class="tape"><div class="w"><p><s>Like, you know,</s> Cuts your pauses.</p><p><s>Let me start over.</s> Keep the good part.</p><p><s>You cost how much?</s> No more expensive editors.</p></div></div>
 <section class="w">
  <h2>Drop in your raw video. Get back a reel.</h2>
  <p class="lead">Click through a simple control panel while Claude does the editing. You approve the script, then the sample.</p>
@@ -95,13 +103,13 @@ const END=new Date('2027-01-01T00:00:00-08:00'),over=()=>location.search==='?aft
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const words=['Sleep.','BBQ.','Work out.','Eat dinner.','Shop.'],w=document.getElementById('word');let i=0;
 if(!calm)setInterval(()=>{i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('swap');void w.offsetWidth;w.classList.add('swap')},1900);
-const bits=[['Um, okay, so.','You have one frame.'],['Wait, let me start over.','Stop buying fancy gear.'],['Like, you know,','Say it once.'],['Sorry, the dog.','Post it today.'],['Uhhh','Keep the good part.']];
-const tape=document.getElementById('tape');for(let n=0;n<4;n++){const p=document.createElement('p');for(const [a,b] of bits){const s=document.createElement('s'),u=document.createElement('u');s.textContent=a;u.textContent=b;p.append(s,' ',u)}tape.append(p)}
 const more=[['Makes shorts from long videos','Drop in a long recording and it splits it into separate videos by topic.'],['Fixes your lighting','Make it prettier, make it moody, or leave it alone.'],['Stays in the safe zone','Text goes where Instagram’s buttons won’t cover it.'],['Takes notes like an editor','Type what you want changed, or drag things where you want them.'],['Finishes your way','Export a video that’s ready to post, or keep editing in CapCut.'],['Vertical or landscape','Make 9:16 for reels or 16:9 for everything else.']];
 document.getElementById('more').innerHTML=more.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 const clocks=[...document.querySelectorAll('.clock')];let state;
-clocks.forEach(c=>c.innerHTML='<p>Christmas exclusive ends in</p><div class="t" role="timer" aria-live="off">'+['days','hrs','min','sec'].map(x=>`<div><b></b><small>${x}</small></div>`).join('')+'</div>');
-const tick=()=>{const o=over();if(o!==state){state=o;document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$29</b>');clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
+const hat='<svg class="hat" viewBox="0 0 48 42" aria-hidden="true"><path d="M7 31C9 14 19 4 30 6c8 1.500 11 9 11.500 18-4-5-7-7-9.500-6 3 4 5 8 5.500 13Z" fill="#e3001b" stroke="#a80014" stroke-width="1"/><rect x="3" y="28" width="39" height="10" rx="5" fill="#fff" stroke="#c9c9c2" stroke-width="1.200"/><circle cx="41.500" cy="25" r="5" fill="#fff" stroke="#c9c9c2" stroke-width="1.200"/></svg>';
+const snow=[[2,17,9,-1,8],[8,10,7,-4,48],[16,13,10,-7,1],[24,9,8,-2,50],[31,15,11,-9,46],[40,10,8,-5,3],[48,13,9,-3,49],[56,9,7.500,-6,2],[64,14,10,-1,47],[72,10,8,-4,4],[80,13,9,-7,48],[87,17,11,-5,6],[94,12,8,-2,40]].map(([x,w,d,o,y])=>`<svg class="flake" aria-hidden="true" viewBox="0 0 24 24" style="left:${x}%;width:${w}px;animation-duration:${d}s;animation-delay:${o}s;--y0:${y}px"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500"/></svg>`).join('');
+clocks.forEach(c=>c.innerHTML='<p>Christmas exclusive ends in'+hat+'</p><div class="t" role="timer" aria-live="off">'+['days','hrs','min','sec'].map(x=>`<div><b></b><small>${x}</small></div>`).join('')+'</div>');
+const tick=()=>{const o=over();if(o!==state){state=o;document.body.classList.toggle('xmas',!o);document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$29</b>'+snow);clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
  const s=Math.max(0,Math.floor((END-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];clocks.forEach(c=>c.querySelectorAll('b').forEach((b,k)=>b.textContent=String(v[k]).padStart(2,'0')))};
 tick();setInterval(tick,1000);
 if(new URLSearchParams(location.search).get('checkout')==='error'){const e=document.getElementById('err');e.hidden=false;addEventListener('load',()=>e.scrollIntoView({block:'center',behavior:'instant'}))}
