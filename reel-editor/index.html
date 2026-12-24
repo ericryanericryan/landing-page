@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit Reels While You Sleep — Density Labs</title>
+<meta name="description" content="Drop in your raw video and get back an edited reel. A video editor for Claude on Mac.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8f8f5;--shade:#eeeee9;--ink:#111;--body:#3d3d3d;--mute:#5f5f5f;--y:#ffd600;--line:#d6d6cf}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;color:var(--ink);line-height:1.08;margin:0;text-wrap:balance}
+.w{max-width:1200px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+header{border-bottom:1px solid var(--line)}header .w{height:62px;display:flex;align-items:center;justify-content:space-between}
+.logo{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.25em;color:var(--ink);text-decoration:none}
+header a:last-child{color:var(--ink);font-weight:600;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(28px,3.4vw,48px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(48px,6vw,84px)}
+h1{font-size:clamp(46px,5.9vw,82px)}
+h1 span{display:block}
+#word{display:inline-block;background:var(--y);padding:.02em .16em .06em;margin:.08em 0 0 -.04em;white-space:nowrap;transform-origin:0 50%}
+#word.swap{animation:swap .34s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sub{font-size:clamp(19px,1.7vw,22px);line-height:1.45;margin:22px 0 28px;color:var(--ink);font-weight:500;max-width:30ch}
+.buy{display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;border-radius:8px;padding:17px 26px;font-weight:700;font-size:20px;line-height:1.1;white-space:nowrap}
+.btn{border:0;cursor:pointer;font-family:inherit}.buy form{margin:0}.err{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px 16px;margin:18px 0 0;color:var(--ink);font-weight:500}
+.btn:hover{background:#333}.btn s{opacity:.62;font-weight:500}.btn b{color:var(--y)}
+a:focus-visible,button:focus-visible{outline:3px solid #2f6fe0;outline-offset:3px}
+.clock p{margin:0 0 5px;font-weight:600;font-size:15px;color:var(--ink);line-height:1.2}
+.t{display:flex;gap:12px}.t div{text-align:center}.t b{display:block;font:400 34px/1 "Bebas Neue",Impact,sans-serif;color:var(--ink);min-width:1.1em;font-variant-numeric:tabular-nums}.t small{font-size:13px;line-height:1.3;color:var(--mute)}
+.fine{font-size:14px;color:var(--mute);margin:16px 0 0}
+.vid{display:block;width:100%;padding:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:#f6f3ec;position:relative;box-shadow:10px 10px 0 var(--ink)}
+.vid img{width:100%}
+.vid span{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:13px 18px;font:600 clamp(20px,2vw,26px)/1 Oswald,sans-serif;text-align:left}
+.vid i{width:42px;height:42px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none}.vid i::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--ink);margin-left:4px}
+.vid em{margin-left:auto;font:500 14px "IBM Plex Sans",sans-serif;color:#cfcfca}
+.tape{background:var(--y);color:var(--ink);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.tape div{display:inline-flex;animation:run 46s linear infinite;will-change:transform}
+.tape:hover div{animation-play-state:paused}
+.tape p{margin:0;padding:13px 0;font:600 clamp(20px,2vw,27px)/1.2 Oswald,sans-serif}
+.tape s{opacity:.5;font-weight:600;text-decoration-thickness:3px;margin-right:.3em}.tape u{text-decoration:none;margin-right:1.6em}
+@keyframes run{to{transform:translateX(-50%)}}
+section{padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(34px,4.2vw,58px)}
+.lead{font-size:19px;max-width:56ch;margin:16px 0 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.row.r>:first-child{order:2}
+h3{font-size:clamp(26px,2.6vw,36px)}.row p,.more p{margin:12px 0 0;max-width:46ch}
+.script{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,34px);font-size:clamp(19px,1.9vw,24px);line-height:1.65;color:var(--ink);font-weight:500}
+.script s{color:#8a8a84;text-decoration-color:#111;text-decoration-thickness:2px}.script small{display:block;font-size:14px;font-weight:400;color:var(--mute);margin-top:14px}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.styles img{border-radius:10px;width:100%}.styles figure{margin:0}.styles figcaption{font-size:14px;font-weight:600;color:var(--ink);margin-top:8px;line-height:1.3}
+.crop{border-radius:14px;overflow:hidden;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}.crop img{width:100%;height:100%;object-fit:cover;object-position:50% 27%}
+.shade{background:var(--shade)}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:36px}.more div{border-top:2px solid var(--ink);padding:20px 0 30px}.more h3{font-size:24px}.more p{margin-top:8px}
+.end{background:var(--y);color:var(--ink)}
+.end .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.end .buy{margin-top:28px}.end .t small,.end .fine{color:#3a3200}
+.need{background:var(--paper);border-radius:14px;padding:clamp(22px,3vw,34px)}.need h3{font-size:26px}.need ul{margin:14px 0 0;padding:0;list-style:none}.need li{padding:10px 0;border-top:1px solid var(--line);line-height:1.45}.need li:first-child{border:0}.need b{color:var(--ink)}
+footer{padding:28px 0;font-size:14px;color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:860px){.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}.vid em{display:none}}
+@media(max-width:560px){.more{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.buy form{width:100%}.styles{gap:8px}.styles figcaption{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tape div,#word.swap{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="/">DENSITY·LABS</a><a href="#buy">Buy now</a></div></header>
+<main>
+<div class="w hero">
+ <div>
+  <h1 aria-label="Edit reels while you sleep"><span>Edit reels while you</span><span id="word">Sleep.</span></h1>
+  <p class="sub">Save hours a week and hundreds of $$$ a month.</p>
+  <div class="buy"><form method="post" action="/api/checkout"><button class="btn" data-buy>Buy now</button></form><div class="clock"></div></div>
+  <p class="fine" data-sale>Goes up to $49 on January 1. For Mac, with a paid Claude plan.</p>
+ </div>
+ <div class="vid" id="watch"><img src="/reel-editor/panel.jpg" alt="The Reel Editor control panel with three styles to choose from"></div>
+</div>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+<section class="w">
+ <h2>Drop in your raw video. Get back a reel.</h2>
+ <p class="lead">Click through a simple control panel while Claude does the editing. You approve the script, then the sample.</p>
+ <div class="row"><div><h3>It cuts the ums, the pauses and the bad takes</h3><p>Your video shows up as a script with the weak parts already crossed out. Click any word to cut it or bring it back.</p></div>
+  <div class="script"><s>Um, okay, so.</s> You don't need fancy gear. <s>You don't, wait, let me start over.</s> Everything I shoot, I shoot on <s>like</s> an $11 tripod.<small>Example script</small></div></div>
+ <div class="row r"><div><h3>Start with a style that works</h3><p>Pick one of three looks, or paste a reel you love and it matches the hook, captions and colors.</p></div>
+  <div class="styles"><figure><img src="/reel-editor/style-1b.jpg" alt="Reel with a boxed hook and yellow graphic"><figcaption>Eric's 1B+ View Style</figcaption></figure><figure><img src="/reel-editor/style-expert.jpg" alt="Reel with a numbered list card"><figcaption>The Knowledge Expert</figcaption></figure><figure><img src="/reel-editor/style-influencer.jpg" alt="Reel with large yellow stacked captions"><figcaption>The Mega Influencer</figcaption></figure></div></div>
+ <div class="row"><div><h3>Hook, captions and graphics, right on cue</h3><p>It writes a hook if you don't have one, times captions to your voice, and flies in graphics as you say the words.</p></div>
+  <div class="crop"><img src="/reel-editor/style-1b.jpg" alt="Finished reel frame with hook, caption and graphic"></div></div>
+</section>
+<section class="shade"><div class="w"><h2>And the rest of the tedious stuff</h2>
+ <div class="more" id="more"></div></div></section>
+<section class="end" id="buy"><div class="w"><div><h2>Get your evenings back</h2><div class="buy"><form method="post" action="/api/checkout"><button class="btn" data-buy>Buy now</button></form><div class="clock"></div></div><p class="fine">One payment. Instant download. Secure checkout by Stripe.</p><p class="err" role="alert" id="err" hidden>Checkout didn’t open, and you haven’t been charged. Please try again in a minute.</p></div>
+ <div class="need"><h3>What you need</h3><ul><li><b>A Mac.</b> Windows isn't supported yet.</li><li><b>A paid Claude plan,</b> bought separately from Anthropic, and the free Claude desktop app.</li><li><b>About 2 GB of free space,</b> plus room for your videos.</li><li><b>CapCut,</b> only if you want to keep editing there.</li></ul></div></div></section>
+</main>
+<footer><div class="w">© 2026 Density Labs · Los Angeles, CA</div></footer>
+<script>{
+const END=new Date('2027-01-01T00:00:00-08:00'),over=()=>location.search==='?after'||Date.now()>=END;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const words=['Sleep.','BBQ.','Work out.','Eat dinner.','Shop.'],w=document.getElementById('word');let i=0;
+if(!calm)setInterval(()=>{i=(i+1)%words.length;w.textContent=words[i];w.classList.remove('swap');void w.offsetWidth;w.classList.add('swap')},1900);
+const bits=[['Um, okay, so.','You have one frame.'],['Wait, let me start over.','Stop buying fancy gear.'],['Like, you know,','Say it once.'],['Sorry, the dog.','Post it today.'],['Uhhh','Keep the good part.']];
+const tape=document.getElementById('tape');for(let n=0;n<4;n++){const p=document.createElement('p');for(const [a,b] of bits){const s=document.createElement('s'),u=document.createElement('u');s.textContent=a;u.textContent=b;p.append(s,' ',u)}tape.append(p)}
+const more=[['Makes shorts from long videos','Drop in a long recording and it splits it into separate videos by topic.'],['Fixes your lighting','Make it prettier, make it moody, or leave it alone.'],['Stays in the safe zone','Text goes where Instagram’s buttons won’t cover it.'],['Takes notes like an editor','Type what you want changed, or drag things where you want them.'],['Finishes your way','Export a video that’s ready to post, or keep editing in CapCut.'],['Vertical or landscape','Make 9:16 for reels or 16:9 for everything else.']];
+document.getElementById('more').innerHTML=more.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const clocks=[...document.querySelectorAll('.clock')];let state;
+clocks.forEach(c=>c.innerHTML='<p>Christmas exclusive ends in</p><div class="t" role="timer" aria-live="off">'+['days','hrs','min','sec'].map(x=>`<div><b></b><small>${x}</small></div>`).join('')+'</div>');
+const tick=()=>{const o=over();if(o!==state){state=o;document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$39</b>');clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
+ const s=Math.max(0,Math.floor((END-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];clocks.forEach(c=>c.querySelectorAll('b').forEach((b,k)=>b.textContent=String(v[k]).padStart(2,'0')))};
+tick();setInterval(tick,1000);
+if(new URLSearchParams(location.search).get('checkout')==='error'){const e=document.getElementById('err');e.hidden=false;addEventListener('load',()=>e.scrollIntoView({block:'center',behavior:'instant'}))}
+// When the "Watch it work" video is ready, replace the picture inside #watch with it.
+}</script></body></html>

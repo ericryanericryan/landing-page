@@ -1,0 +1,111 @@
+// Reel Editor shop. Keys live in Netlify environment variables, never in this file.
+import Stripe from 'stripe';
+import { getStore } from '@netlify/blobs';
+
+export const SALE_ENDS = Date.parse('2027-01-01T00:00:00-08:00');
+export const PRODUCT = 'reel-editor';
+const SALE = 3900, REGULAR = 4900;            // US cents
+const DAYS = 7, MAX_DOWNLOADS = 10;
+const PRICES = {                               // price IDs are not secret
+  test: ['price_1Uq0F7AKtc2KGJFrRV5HGRz3', 'price_1Uq0GBAKtc2KGJFrNpAPKeMg'],
+  live: [],                                    // add the live IDs at launch
+};
+const PAGE = '/reel-editor/';
+
+const secure = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' };
+const text = (body, status = 200) => new Response(body, { status, headers: { ...secure, 'Content-Type': 'text/plain; charset=utf-8' } });
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...secure, 'Content-Type': 'application/json' } });
+const go = (url) => new Response(null, { status: 303, headers: { ...secure, Location: url } });
+
+export function liveDeps(context) {
+  const key = process.env.STRIPE_SECRET_KEY || '';
+  const mode = /^(rk|sk)_live_/.test(key) ? 'live' : /^(rk|sk)_test_/.test(key) ? 'test' : null;
+  if (!mode) throw new Error('STRIPE_SECRET_KEY is missing or malformed');
+  // Test cards must never work on the public site, and preview sites must never charge real cards.
+  if ((mode === 'live') !== (context?.deploy?.context === 'production')) throw new Error(`Refusing a ${mode} key in the "${context?.deploy?.context}" deploy context`);
+  return {
+    mode, stripe: new Stripe(key), prices: PRICES[mode], webhookSecret: process.env.STRIPE_WEBHOOK_SECRET,
+    store: getStore({ name: 'shop', consistency: 'strong' }), now: Date.now,
+  };
+}
+
+export async function checkout(req, { stripe, prices, now }) {
+  const origin = new URL(req.url).origin;
+  try {
+    // The browser sends nothing we use: the server alone decides product, quantity and amount.
+    const amount = now() < SALE_ENDS ? SALE : REGULAR;
+    const found = await Promise.all(prices.map((id) => stripe.prices.retrieve(id)));
+    const price = found.find((p) => p.active && p.type === 'one_time' && p.currency === 'usd' && p.unit_amount === amount);
+    if (!price) throw new Error(`No active one-time USD price of ${amount} cents`);
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      line_items: [{ price: price.id, quantity: 1 }],
+      metadata: { product: PRODUCT },
+      expires_at: Math.floor(now() / 1000) + 3600,
+      success_url: `${origin}${PAGE}thanks/?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}${PAGE}`,
+    });
+    return go(session.url);
+  } catch (e) {
+    console.error('checkout failed:', e.message);
+    return go(`${origin}${PAGE}?checkout=error#buy`);
+  }
+}
+
+// Asks Stripe about the order every time, so nothing in the link itself is trusted.
+async function findOrder(req, { stripe, store, now, mode }) {
+  const id = new URL(req.url).searchParams.get('session_id') || '';
+  if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id)) return { state: 'missing' };
+  let s;
+  try { s = await stripe.checkout.sessions.retrieve(id); }
+  catch (e) { if (e.statusCode === 404) return { state: 'missing' }; throw e; }
+  if (s.metadata?.product !== PRODUCT || s.mode !== 'payment') return { state: 'missing' };
+  if (s.payment_status !== 'paid') return { state: s.status === 'complete' ? 'processing' : 'missing' };
+  if (s.payment_intent && await store.get(`${mode}/refunded/${s.payment_intent}`)) return { state: 'refunded' };
+  if (now() > s.created * 1000 + DAYS * 864e5) return { state: 'expired' };
+  return { state: 'ready', id };
+}
+
+export async function order(req, deps) {
+  const { state } = await findOrder(req, deps);
+  return json({ state, test: deps.mode === 'test' });
+}
+
+export async function download(req, deps) {
+  const { state, id } = await findOrder(req, deps);
+  if (state !== 'ready') return text('This download link isn’t available. Please go back to your order page.', 403);
+  const counter = `${deps.mode}/downloads/${id}`;
+  const used = Number(await deps.store.get(counter)) || 0;
+  if (used >= MAX_DOWNLOADS) return text('This link has reached its download limit.', 403);
+  // Test purchases get a harmless stand-in: anyone can type in Stripe's public test card.
+  const file = deps.mode === 'live'
+    ? await deps.store.get('live/files/reel-editor.zip', { type: 'arrayBuffer' })
+    : new TextEncoder().encode('Test download worked. The real product is only sent for real payments.\n');
+  if (!file) { console.error('product file is not uploaded'); return text('The download isn’t ready. Please try again shortly.', 503); }
+  await deps.store.set(counter, String(used + 1));
+  const [name, type] = deps.mode === 'live' ? ['Reel Editor.zip', 'application/zip'] : ['test-download.txt', 'text/plain'];
+  return new Response(file, { headers: { ...secure, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` } });
+}
+
+export async function webhook(req, { stripe, store, webhookSecret, mode }) {
+  if (!webhookSecret) { console.error('STRIPE_WEBHOOK_SECRET is missing'); return text('Not configured', 500); }
+  let event;
+  try { event = await stripe.webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature') || '', webhookSecret); }
+  catch { return text('Bad signature', 400); }
+  if (event.livemode !== (mode === 'live')) return text('Wrong mode', 400);
+  const o = event.data.object;
+  // Writes are safe to repeat, because Stripe can deliver the same event more than once.
+  if (event.type === 'charge.refunded' && o.refunded && o.payment_intent) await store.set(`${mode}/refunded/${o.payment_intent}`, '1');
+  if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)
+      && o.metadata?.product === PRODUCT && o.payment_status === 'paid')
+    await store.set(`${mode}/orders/${o.id}`, JSON.stringify({ paid: event.created, amount: o.amount_total }));
+  return text('ok');
+}
+
+export const handler = (fn) => async (req, context) => {
+  try { return await fn(req, liveDeps(context)); }
+  catch (e) {
+    console.error(e.message);
+    return fn === checkout ? go(`${new URL(req.url).origin}${PAGE}?checkout=error#buy`) : text('Something went wrong. Please try again.', 500);
+  }
+};

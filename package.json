@@ -1,0 +1,13 @@
+{
+  "name": "densitylabs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "stripe": "^23.4.0"
+  }
+}
