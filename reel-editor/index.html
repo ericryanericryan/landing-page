@@ -78,6 +78,8 @@ footer{padding:28px 0;font-size:14px;color:var(--mute)}
 @media(max-width:860px){.me .w,.pain .w{grid-template-columns:minmax(0,1fr)}.me img{width:calc(100% - 12px);margin-left:12px;aspect-ratio:1;object-fit:cover;object-position:50% 20%}.hero,.row,.end .w{grid-template-columns:minmax(0,1fr)}.row.r>:first-child{order:0}.vid{box-shadow:6px 6px 0 var(--ink);width:calc(100% - 6px)}h1{font-size:clamp(46px,14vw,76px)}}
 @media(max-width:560px){.lines s{display:block}.stick{display:block;position:fixed;z-index:5;inset:auto 0 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}.stick.on{transform:none}.stick form{margin:0}.xmas .stick .btn{padding-block:15px}footer{padding-bottom:104px}.more{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.buy form{width:100%}.styles{gap:8px}.styles figcaption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#word.swap{animation:none}.flake{animation:none;transform:translateY(var(--y0))}html{scroll-behavior:auto}}
+/* Netlify puts its own badge in the bottom right corner of the live site */
+body:has(script[data-nf-variant]) .stick{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
 </style></head><body>
 <header><div class="w"><a class="logo" href="/">DENSITY·LABS</a><a href="#buy">Buy now</a></div></header>
 <main>
