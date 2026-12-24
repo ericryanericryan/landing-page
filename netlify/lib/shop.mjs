@@ -1,4 +1,4 @@
-// Reel Editor shop. Keys live in Netlify environment variables, never in this file.
+// AI Video Editor shop. Keys live in Netlify environment variables, never in this file.
 import Stripe from 'stripe';
 import { getStore } from '@netlify/blobs';
 
@@ -87,7 +87,7 @@ export async function download(req, deps) {
     : new TextEncoder().encode('Test download worked. The real product is only sent for real payments.\n');
   if (!file) { console.error('product file is not uploaded'); return text('The download isn’t ready. Please try again shortly.', 503); }
   await deps.store.set(counter, String(used + 1));
-  const [name, type] = deps.mode === 'live' ? ['Reel Editor.zip', 'application/zip'] : ['test-download.txt', 'text/plain'];
+  const [name, type] = deps.mode === 'live' ? ['AI Video Editor.zip', 'application/zip'] : ['test-download.txt', 'text/plain'];
   return new Response(file, { headers: { ...secure, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` } });
 }
 
