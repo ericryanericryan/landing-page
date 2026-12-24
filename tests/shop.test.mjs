@@ -87,7 +87,7 @@ test('a live buyer gets one email with their own order link, even if Stripe repe
   const d = setup({ mode: 'live' }), sent = mailer(d);
   for (let i = 0; i < 2; i++) assert.equal((await webhook(signed('checkout.session.completed', paid, { livemode: true }), d)).status, 200);
   assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, [{ email: 'buyer@example.com' }]);
-  assert.match(sent[0].htmlContent, /Hi Sarah,/); assert.ok(sent[0].textContent.includes(`https://shop.test/reel-editor/thanks/?session_id=${ID}`));
+  assert.match(sent[0].htmlContent, /Hi Sarah,/); assert.ok(sent[0].htmlContent.includes('href="https://shop.test/support/"')); assert.ok(sent[0].textContent.includes(`https://shop.test/reel-editor/thanks/?session_id=${ID}`));
 });
 test('test orders only ever email our own inbox', async () => {
   const d = setup(), sent = mailer(d); await webhook(signed('checkout.session.completed', paid), d);

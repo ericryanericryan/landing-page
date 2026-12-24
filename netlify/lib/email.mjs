@@ -14,7 +14,7 @@ export function buyerEmail({ name, link }) {
   const first = firstName(name), hi = first ? `Hi ${first},` : 'Hi,';
   const p = (h) => `<p style="margin:0 0 18px">${h}</p>`, step = (h) => `<li style="margin:0 0 16px;padding-left:4px">${h}</li>`;
   const after = 'Your download link works for 7 days, so save the file somewhere safe.';
-  const help = 'Stuck? Just reply to this email. If you’re not satisfied for any reason, reply within 30 days for a full refund.';
+  const policy = new URL('/support/', link).href;
   return {
     subject: 'Your AI Video Editor download',
     htmlContent: `<!DOCTYPE html><html lang="en"><body style="margin:0;background:#f8f8f5"><div style="max-width:560px;margin:0 auto;padding:32px 20px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#222">
@@ -27,7 +27,7 @@ ${step(`Paste this message and send it:<br><span style="display:block;margin-top
 ${step('Click <b>Allow</b> when asked.')}
 ${step('Follow the guide that opens in your browser.')}
 </ol>
-${p(after)}${p(help)}${p('Eric')}</div></body></html>`,
+${p(after)}${p('Eric')}<p style="margin:28px 0 0;font-size:11px"><a href="${esc(policy)}" style="color:#666">Support and refund policy</a></p></div></body></html>`,
     textContent: `${hi}
 
 You’re a few seconds away from using the AI Editor.
@@ -50,9 +50,9 @@ ${SETUP}
 
 ${after}
 
-${help}
-
 Eric
+
+Support and refund policy: ${policy}
 `,
   };
 }
