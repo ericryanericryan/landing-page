@@ -18,7 +18,7 @@ export function buyerEmail({ name, link }) {
   return {
     subject: 'Your AI Video Editor download',
     htmlContent: `<!DOCTYPE html><html lang="en"><body style="margin:0;background:#f8f8f5"><div style="max-width:560px;margin:0 auto;padding:32px 20px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#222">
-${p(esc(hi))}${p('You’re a few seconds away from using the AI Editor.')}${p('Follow these simple steps:')}
+${p(esc(hi))}${p('You’re 2 minutes away from using the AI Editor.')}${p('Follow these simple steps:')}
 <ol style="margin:0 0 18px;padding-left:24px">
 ${step(`Download the editor and leave it in your <b>Downloads</b> folder.<br><a href="${esc(link)}" style="display:inline-block;margin-top:10px;background:#111;color:#fff;padding:13px 22px;border-radius:8px;font-weight:bold;text-decoration:none">Get my download</a>`)}
 ${step('Open the Claude desktop app on your Mac. You can get it at <a href="https://claude.com/download" style="color:#111">claude.com/download</a>, and you’ll need a paid Claude plan (Pro or higher).')}
@@ -30,7 +30,7 @@ ${step('Follow the guide that opens in your browser.')}
 ${p(after)}${p('Eric')}<p style="margin:28px 0 0;font-size:11px"><a href="${esc(policy)}" style="color:#666">Support and refund policy</a></p></div></body></html>`,
     textContent: `${hi}
 
-You’re a few seconds away from using the AI Editor.
+You’re 2 minutes away from using the AI Editor.
 
 Follow these simple steps:
 
