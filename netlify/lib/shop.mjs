@@ -7,7 +7,7 @@ export const PRODUCT = 'reel-editor';
 const SALE = 2900, REGULAR = 4900;            // US cents
 const DAYS = 7, MAX_DOWNLOADS = 10;
 const PRICES = {                               // price IDs are not secret
-  test: ['price_1Uq0F7AKtc2KGJFrRV5HGRz3', 'price_1Uq0GBAKtc2KGJFrNpAPKeMg'],
+  test: ['price_1Uq1rxAKtc2KGJFru1swT6SF', 'price_1Uq1rUAKtc2KGJFrXWJkNX72'],
   live: [],                                    // add the live IDs at launch
 };
 const PAGE = '/reel-editor/';
