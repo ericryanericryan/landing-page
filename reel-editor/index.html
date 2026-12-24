@@ -101,7 +101,7 @@ const more=[['Makes shorts from long videos','Drop in a long recording and it sp
 document.getElementById('more').innerHTML=more.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
 const clocks=[...document.querySelectorAll('.clock')];let state;
 clocks.forEach(c=>c.innerHTML='<p>Christmas exclusive ends in</p><div class="t" role="timer" aria-live="off">'+['days','hrs','min','sec'].map(x=>`<div><b></b><small>${x}</small></div>`).join('')+'</div>');
-const tick=()=>{const o=over();if(o!==state){state=o;document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$39</b>');clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
+const tick=()=>{const o=over();if(o!==state){state=o;document.querySelectorAll('[data-buy]').forEach(b=>b.innerHTML=o?'Buy now <b>$49</b>':'Buy now <s aria-label="regular price $49">$49</s> <b>$29</b>');clocks.forEach(c=>c.hidden=o);if(o)document.querySelector('[data-sale]').textContent='For Mac, with a paid Claude plan.'}
  const s=Math.max(0,Math.floor((END-Date.now())/1000)),v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];clocks.forEach(c=>c.querySelectorAll('b').forEach((b,k)=>b.textContent=String(v[k]).padStart(2,'0')))};
 tick();setInterval(tick,1000);
 if(new URLSearchParams(location.search).get('checkout')==='error'){const e=document.getElementById('err');e.hidden=false;addEventListener('load',()=>e.scrollIntoView({block:'center',behavior:'instant'}))}

@@ -4,7 +4,7 @@ import { getStore } from '@netlify/blobs';
 
 export const SALE_ENDS = Date.parse('2027-01-01T00:00:00-08:00');
 export const PRODUCT = 'reel-editor';
-const SALE = 3900, REGULAR = 4900;            // US cents
+const SALE = 2900, REGULAR = 4900;            // US cents
 const DAYS = 7, MAX_DOWNLOADS = 10;
 const PRICES = {                               // price IDs are not secret
   test: ['price_1Uq0F7AKtc2KGJFrRV5HGRz3', 'price_1Uq0GBAKtc2KGJFrNpAPKeMg'],

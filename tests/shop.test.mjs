@@ -8,7 +8,7 @@ const url = (p) => `https://shop.test${p}`;
 function setup({ session = {}, mode = 'test', now = T, prices } = {}) {
   const m = new Map(), calls = [];
   const s = { id: ID, mode: 'payment', status: 'complete', payment_status: 'paid', payment_intent: 'pi_1', created: T / 1000, metadata: { product: 'reel-editor' }, ...session };
-  const P = prices || { a: { unit_amount: 4900 }, b: { unit_amount: 3900 } };
+  const P = prices || { a: { unit_amount: 4900 }, b: { unit_amount: 2900 } };
   return { m, calls, mode, now: () => now, webhookSecret: WH, prices: Object.keys(P),
     store: { get: async (k) => m.get(k) ?? null, set: async (k, v) => void m.set(k, v) },
     stripe: { webhooks: real.webhooks, prices: { retrieve: async (id) => ({ id, active: true, type: 'one_time', currency: 'usd', ...P[id] }) },
@@ -31,7 +31,7 @@ test('sale price before the deadline, regular after, whatever the browser sends'
   }
 });
 test('no matching price means no checkout', async () => {
-  for (const bad of [{ unit_amount: 100 }, { unit_amount: 3900, active: false }, { unit_amount: 3900, currency: 'jpy' }, { unit_amount: 3900, type: 'recurring' }]) {
+  for (const bad of [{ unit_amount: 100 }, { unit_amount: 2900, active: false }, { unit_amount: 2900, currency: 'jpy' }, { unit_amount: 2900, type: 'recurring' }]) {
     const d = setup({ prices: { a: bad } }), r = await checkout(new Request(url('/api/checkout'), { method: 'POST' }), d);
     assert.match(r.headers.get('location'), /checkout=error/); assert.equal(d.calls.length, 0);
   }
