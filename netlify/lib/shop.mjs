@@ -36,7 +36,7 @@ export async function checkout(req, { stripe, prices, now, mode }) {
     const amount = now() < SALE_ENDS ? SALE : REGULAR;
     const found = await Promise.all(prices.map((id) => stripe.prices.retrieve(id)));
     const price = found.find((p) => p.active && p.type === 'one_time' && p.currency === 'usd' && p.unit_amount === amount);
-    if (!price) throw Object.assign(new Error(`No active one-time USD price of ${amount} cents`), { code: 'no_matching_price' });
+    if (!price) throw Object.assign(new Error(`No active one-time USD price of ${amount} cents`), { code: 'no_matching_price.' + found.map((p) => [p.unit_amount, p.currency, p.type, p.active ? 'active' : 'archived'].join('-')).join('.') });
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: price.id, quantity: 1 }],
