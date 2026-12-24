@@ -104,3 +104,7 @@ test('names are safe, and page and email give the same setup message', () => {
   assert.match(buyerEmail({ name: '', link: 'https://x/' }).textContent, /^Hi,/);
   assert.ok(readFileSync('reel-editor/thanks/index.html', 'utf8').includes(SETUP));
 });
+test('the page only mentions the email when emailing is set up', async () => {
+  const d = setup(); assert.equal((await (await order(get(), d)).json()).emails, false);
+  d.brevoKey = 'k'; assert.deepEqual(await (await order(get(), d)).json(), { state: 'ready', test: true, emails: true });
+});

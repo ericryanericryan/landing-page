@@ -23,13 +23,13 @@ h1{font:700 clamp(38px,7vw,60px)/1.1 Oswald,Impact,sans-serif;color:#111;margin:
 <li><b>Click Allow when asked.</b></li>
 <li><b>Follow the guide that opens in your browser.</b> It shows you how to make your first reel.</li>
 </ol>
-<p>We also emailed you these steps. Your download link works for 7 days, up to 10 downloads.</p>
+<p><span id="mailed" hidden>We also emailed you these steps. </span>Your download link works for 7 days, up to 10 downloads.</p>
 <p><b>Need help or a refund?</b> Email <a href="mailto:hello@densitylabs.net?subject=AI%20Video%20Editor">hello@densitylabs.net</a>. You have 30 days to get a full refund for any reason.</p>
 </div></main>
 <script>{
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('session_id')||'';
 const say={processing:['Your payment is processing','Keep this page open. Your download appears here when it clears.'],refunded:['This order was refunded','The download is no longer available.'],expired:['This link has expired','Download links work for 7 days.'],missing:['We couldn’t find that order','Open the link you were sent to right after paying.'],error:['We couldn’t check your order','Refresh this page to try again. You won’t be charged twice.']};
-let tries=0;const check=async()=>{let s='error';try{const r=await fetch('/api/order?session_id='+encodeURIComponent(id));if(r.ok){const j=await r.json();s=j.state;$('test').hidden=!j.test}}catch{}
+let tries=0;const check=async()=>{let s='error';try{const r=await fetch('/api/order?session_id='+encodeURIComponent(id));if(r.ok){const j=await r.json();s=j.state;$('test').hidden=!j.test;$('mailed').hidden=!j.emails}}catch{}
 if(s==='ready'){$('h').innerHTML='Your life just got <span>a whole lot easier.</span>';$('p').textContent='Thanks for buying AI Video Editor. Setup takes about 2 minutes, and Claude does most of it.';$('dl').href='/api/download?session_id='+encodeURIComponent(id);$('steps').hidden=false;return}
 [$('h').textContent,$('p').textContent]=say[s]||say.error;if((s==='processing'||s==='error')&&tries++<40)setTimeout(check,s==='error'?3000:15000)};check();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));$('copy').textContent='Press ⌘C to copy'}setTimeout(()=>$('copy').textContent='Copy message',2500)};

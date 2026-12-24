@@ -73,7 +73,8 @@ async function findOrder(req, { stripe, store, now, mode }) {
 
 export async function order(req, deps) {
   const { state } = await findOrder(req, deps);
-  return json({ state, test: deps.mode === 'test' });
+  // The page only says "we emailed you" when emailing is set up.
+  return json({ state, test: deps.mode === 'test', emails: !!deps.brevoKey });
 }
 
 export async function download(req, deps) {
