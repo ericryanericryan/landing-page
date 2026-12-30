@@ -1,5 +1,6 @@
 // The one email a buyer gets after paying. Sent through Brevo; the key lives in Netlify as BREVO_API_KEY.
 export const FROM = { name: 'Eric at Density Labs', email: 'hello@densitylabs.net' };
+export const SETUP_CHATGPT = 'Set up the AI Video Editor for ChatGPT from my Downloads folder. Unzip it if needed, then follow the setup steps in its AGENTS.md.';
 export const SETUP = 'Set up the AI Video Editor from my Downloads folder. Unzip it if needed, then follow the setup steps in its CLAUDE.md.';
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -14,39 +15,67 @@ export function buyerEmail({ name, link }) {
   const first = firstName(name), hi = first ? `Hi ${first},` : 'Hi,';
   const p = (h) => `<p style="margin:0 0 18px">${h}</p>`, step = (h) => `<li style="margin:0 0 16px;padding-left:4px">${h}</li>`;
   const after = 'Your download link works for 7 days, so save the file somewhere safe.';
-  const policy = new URL('/support/', link).href;
+  const policy = new URL('/support/', link).href, gpt = `${link}&for=chatgpt`;
+  const button = (href, t) => `<a href="${esc(href)}" style="display:inline-block;margin:10px 8px 0 0;background:#111;color:#fff;padding:13px 22px;border-radius:8px;font-weight:bold;text-decoration:none">${t}</a>`;
+  const paste = (t) => `<span style="display:block;margin-top:10px;background:#fff;border:1px solid #d6d6cf;border-radius:8px;padding:13px 15px">${esc(t)}</span>`;
+  const app = (t) => `<h2 style="font-size:19px;margin:26px 0 14px;color:#111">${t}</h2>`, list = (h) => `<ol style="margin:0 0 18px;padding-left:24px">${h}</ol>`;
+  const beta = 'The ChatGPT version is brand new, and you’re one of its first testers. If anything breaks or confuses you, reply to this email and tell me what happened.';
   return {
     subject: 'Your AI Video Editor download',
     htmlContent: `<!DOCTYPE html><html lang="en"><body style="margin:0;background:#f8f8f5"><div style="max-width:560px;margin:0 auto;padding:32px 20px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#222">
-${p(esc(hi))}${p('You’re 2 minutes away from using the AI Editor.')}${p('Follow these simple steps:')}
-<ol style="margin:0 0 18px;padding-left:24px">
-${step(`Download the editor and leave it in your <b>Downloads</b> folder.<br><a href="${esc(link)}" style="display:inline-block;margin-top:10px;background:#111;color:#fff;padding:13px 22px;border-radius:8px;font-weight:bold;text-decoration:none">Get my download</a>`)}
-${step('Open the Claude desktop app on your Mac. You can get it at <a href="https://claude.com/download" style="color:#111">claude.com/download</a>, and you’ll need a paid Claude plan (Pro or higher).')}
+${p(esc(hi))}${p('You’re 2 minutes away from using the AI Editor.')}
+${p(`First, download the version for the app you use, and leave it in your <b>Downloads</b> folder.<br>${button(link, 'Download for Claude')}${button(gpt, 'Download for ChatGPT')}`)}
+${p('Then follow the steps for your app:')}
+${app('If you use Claude')}
+${list(`${step('Open the Claude desktop app on your Mac. You can get it at <a href="https://claude.com/download" style="color:#111">claude.com/download</a>, and you’ll need a paid Claude plan (Pro or higher).')}
 ${step('Click the <b>Code</b> tab and choose your <b>Downloads</b> folder.')}
-${step(`Paste this message and send it:<br><span style="display:block;margin-top:10px;background:#fff;border:1px solid #d6d6cf;border-radius:8px;padding:13px 15px">${esc(SETUP)}</span>`)}
-${step('Click <b>Allow</b> when asked.')}
-${step('Let Claude guide you. A progress bar opens in your browser during setup. When it’s done, Claude helps you make your first reel.')}
-</ol>
+${step(`Paste this message and send it:<br>${paste(SETUP)}`)}
+${step('Click <b>Allow</b> when asked, then let Claude guide you.')}`)}
+${app('If you use ChatGPT (test version)')}
+${list(`${step('Open the ChatGPT desktop app on your Mac. You can get it at <a href="https://chatgpt.com/download" style="color:#111">chatgpt.com/download</a>. You’ll need a Mac with an Apple chip (M1 or newer), and a paid plan (Plus or higher) works best.')}
+${step('Choose <b>Codex</b>, start a new chat, and open your <b>Downloads</b> folder in it.')}
+${step(`Paste this message and send it:<br>${paste(SETUP_CHATGPT)}`)}
+${step('Allow it when asked, then let ChatGPT guide you.')}`)}
+${p(beta)}
+${p('A progress bar opens in your browser during setup. When it’s done, you’ll make your first reel.')}
 ${p(after)}${p('Eric')}<p style="margin:28px 0 0;font-size:11px"><a href="${esc(policy)}" style="color:#666">Support and refund policy</a></p></div></body></html>`,
     textContent: `${hi}
 
 You’re 2 minutes away from using the AI Editor.
 
-Follow these simple steps:
+First, download the version for the app you use, and leave it in your Downloads folder.
 
-1. Download the editor and leave it in your Downloads folder:
+For Claude:
 ${link}
 
-2. Open the Claude desktop app on your Mac. You can get it at https://claude.com/download, and you’ll need a paid Claude plan (Pro or higher).
+For ChatGPT (test version):
+${gpt}
 
-3. Click the Code tab and choose your Downloads folder.
+IF YOU USE CLAUDE
 
-4. Paste this message and send it:
+1. Open the Claude desktop app on your Mac. You can get it at https://claude.com/download, and you’ll need a paid Claude plan (Pro or higher).
+
+2. Click the Code tab and choose your Downloads folder.
+
+3. Paste this message and send it:
 ${SETUP}
 
-5. Click Allow when asked.
+4. Click Allow when asked, then let Claude guide you.
 
-6. Let Claude guide you. A progress bar opens in your browser during setup. When it’s done, Claude helps you make your first reel.
+IF YOU USE CHATGPT
+
+1. Open the ChatGPT desktop app on your Mac. You can get it at https://chatgpt.com/download. You’ll need a Mac with an Apple chip (M1 or newer), and a paid plan (Plus or higher) works best.
+
+2. Choose Codex, start a new chat, and open your Downloads folder in it.
+
+3. Paste this message and send it:
+${SETUP_CHATGPT}
+
+4. Allow it when asked, then let ChatGPT guide you.
+
+${beta}
+
+A progress bar opens in your browser during setup. When it’s done, you’ll make your first reel.
 
 ${after}
 

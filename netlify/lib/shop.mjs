@@ -15,6 +15,12 @@ const PRICES = {                               // price IDs are not secret
   live: ['price_1Uq1rxAKtc2KGJFru1swT6SF', 'price_1Uq1rUAKtc2KGJFrXWJkNX72'],
 };
 const PAGE = '/reel-editor/';
+// One order can download either version. Anything unknown gets the Claude one.
+const APPS = {
+  __proto__: null,
+  claude: { file: 'live/files/reel-editor.zip', name: 'AI Video Editor.zip' },
+  chatgpt: { file: 'live/files/reel-editor-chatgpt.zip', name: 'AI Video Editor for ChatGPT.zip' },
+};
 
 const secure = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex' };
 const text = (body, status = 200) => new Response(body, { status, headers: { ...secure, 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -99,12 +105,13 @@ export async function download(req, deps) {
   const used = Number(await deps.store.get(counter)) || 0;
   if (used >= MAX_DOWNLOADS) return text('This link has reached its download limit.', 403);
   // Test purchases get a harmless stand-in: anyone can type in Stripe's public test card.
+  const app = APPS[new URL(req.url).searchParams.get('for')] || APPS.claude;
   const file = deps.mode === 'live'
-    ? await deps.store.get('live/files/reel-editor.zip', { type: 'arrayBuffer' })
+    ? await deps.store.get(app.file, { type: 'arrayBuffer' })
     : new TextEncoder().encode('Test download worked. The real product is only sent for real payments.\n');
   if (!file) { console.error('product file is not uploaded'); return text('The download isn’t ready. Please try again shortly.', 503); }
   await deps.store.set(counter, String(used + 1));
-  const [name, type] = deps.mode === 'live' ? ['AI Video Editor.zip', 'application/zip'] : ['test-download.txt', 'text/plain'];
+  const [name, type] = deps.mode === 'live' ? [app.name, 'application/zip'] : ['test-download.txt', 'text/plain'];
   return new Response(file, { headers: { ...secure, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` } });
 }
 

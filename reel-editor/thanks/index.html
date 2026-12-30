@@ -9,20 +9,34 @@ main{max-width:640px;margin:0 auto;padding:clamp(48px,9vw,110px) 20px}
 h1{font:700 clamp(38px,7vw,60px)/1.1 Oswald,Impact,sans-serif;color:#111;margin:0 0 18px}h1 span{background:#ffd600;padding:0 .14em;display:inline-block;line-height:1.25;margin-top:.08em}h2{font-size:20px;color:#111;margin:34px 0 8px}ul{margin:0 0 34px;padding-left:22px}ol{list-style:none;counter-reset:n;margin:0 0 34px;padding:0}ol li{counter-increment:n;position:relative;padding:0 0 26px 54px}ol li::before{content:counter(n);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:#ffd600;color:#111;font-weight:700;line-height:34px;text-align:center}b{color:#111}a{color:#111}.msg{background:#fff;border:1px solid #d6d6cf;border-radius:8px;padding:14px 16px;margin:12px 0 0}
 .btn{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:#111;color:#fff;border-radius:8px;padding:17px 26px;font-weight:700;font-size:20px;text-decoration:none;margin:14px 0}a.btn{color:#fff}.btn:hover{background:#333}
 .copy{font-size:16px;padding:12px 20px;margin-bottom:0}a:focus-visible,button:focus-visible{outline:3px solid #2f6fe0;outline-offset:3px}[hidden]{display:none!important}.test{background:#ffd600;color:#111;padding:8px 14px;font-weight:600}
-@media(max-width:480px){#dl{font-size:17px;padding:15px 18px}}
+.big{font-size:24px;margin-top:40px}.pick{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 14px}.pick .btn{margin:0;flex:1 1 250px;text-align:center;box-sizing:border-box}.note{background:#fff7cc;border-radius:8px;padding:14px 16px}.tabs{display:inline-flex;border:2px solid #111;border-radius:8px;overflow:hidden;margin:6px 0 26px}.tabs button{border:0;background:none;color:#111;font-family:inherit;font-size:17px;font-weight:600;padding:12px 20px;cursor:pointer}.tabs button[aria-pressed=true]{background:#111;color:#fff}.tabs button:focus-visible{outline-offset:-5px}
+@media(max-width:480px){.pick .btn{font-size:17px;padding:15px 18px}.tabs{display:flex}.tabs button{flex:1;padding:12px 8px}}
 </style></head><body>
 <p class="test" id="test" hidden style="margin:0">Test mode. No real money was charged.</p>
 <header><a href="/">DENSITY·LABS</a></header>
 <main aria-live="polite"><h1 id="h">Checking your order…</h1><p id="p">This takes a few seconds.</p><div id="steps" hidden>
-<h2>Before you start, you need</h2>
-<ul><li>A Mac</li><li>A paid Claude plan (Pro or higher)</li><li>The Claude desktop app, from <a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">claude.com/download</a></li></ul>
+<h2 class="big">1. Download it for the app you use</h2>
+<p>Leave the file in your Downloads folder.</p>
+<div class="pick"><a class="btn" id="dl">Download for Claude</a><a class="btn" id="dl2">Download for ChatGPT</a></div>
+<p class="note"><b>The ChatGPT version is brand new, and you’re one of its first testers.</b> If anything breaks or confuses you, <a href="mailto:hello@densitylabs.net?subject=ChatGPT%20version%20feedback">tell us what happened</a>.</p>
+<h2 class="big">2. Set it up</h2>
+<div class="tabs" role="group" aria-label="Show the steps for"><button type="button" data-app="claude" aria-pressed="true">Claude steps</button><button type="button" data-app="chatgpt" aria-pressed="false">ChatGPT steps</button></div>
+<section data-steps="claude">
 <ol>
-<li><b>Download the editor.</b> Leave it in your Downloads folder.<br><a class="btn" id="dl">Download AI Video Editor</a></li>
-<li><b>Open the Claude app.</b> Click the <b>Code</b> tab and choose your <b>Downloads</b> folder.</li>
-<li><b>Paste this message and send it:</b><p class="msg" id="msg">Set up the AI Video Editor from my Downloads folder. Unzip it if needed, then follow the setup steps in its CLAUDE.md.</p><button class="btn copy" id="copy" type="button">Copy message</button></li>
+<li><b>Open the Claude desktop app.</b> Get it from <a href="https://claude.com/download" target="_blank" rel="noopener noreferrer">claude.com/download</a>. You need a Mac and a paid Claude plan (Pro or higher).</li>
+<li><b>Click the Code tab</b> and choose your <b>Downloads</b> folder.</li>
+<li><b>Paste this message and send it:</b><p class="msg">Set up the AI Video Editor from my Downloads folder. Unzip it if needed, then follow the setup steps in its CLAUDE.md.</p><button class="btn copy" type="button">Copy message</button></li>
 <li><b>Click Allow when asked.</b></li>
 <li><b>Let Claude guide you.</b> A progress bar opens in your browser during setup. When it’s done, Claude helps you make your first reel.</li>
-</ol>
+</ol></section>
+<section data-steps="chatgpt" hidden>
+<ol>
+<li><b>Open the ChatGPT desktop app.</b> Get it from <a href="https://chatgpt.com/download" target="_blank" rel="noopener noreferrer">chatgpt.com/download</a>. You need a Mac with an Apple chip (M1 or newer). A paid plan (Plus or higher) works best, because one video can use up the free plan’s limit.</li>
+<li><b>Choose Codex,</b> start a new chat, and open your <b>Downloads</b> folder in it.</li>
+<li><b>Paste this message and send it:</b><p class="msg">Set up the AI Video Editor for ChatGPT from my Downloads folder. Unzip it if needed, then follow the setup steps in its AGENTS.md.</p><button class="btn copy" type="button">Copy message</button></li>
+<li><b>Allow it when asked.</b> If it asks whether you trust the folder, say yes.</li>
+<li><b>Let ChatGPT guide you.</b> A progress bar opens in your browser during setup. When it’s done, ChatGPT helps you make your first reel.</li>
+</ol></section>
 <p><span id="mailed" hidden>We also emailed you these steps. </span>Your download link works for 7 days, up to 10 downloads.</p>
 <p><b>Need help or a refund?</b> Email <a href="mailto:hello@densitylabs.net?subject=AI%20Video%20Editor">hello@densitylabs.net</a>. You have 30 days to get a full refund for any reason.</p>
 </div></main>
@@ -30,7 +44,11 @@ h1{font:700 clamp(38px,7vw,60px)/1.1 Oswald,Impact,sans-serif;color:#111;margin:
 const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('session_id')||'';
 const say={processing:['Your payment is processing','Keep this page open. Your download appears here when it clears.'],refunded:['This order was refunded','The download is no longer available.'],expired:['This link has expired','Download links work for 7 days.'],missing:['We couldn’t find that order','Open the link you were sent to right after paying.'],error:['We couldn’t check your order','Refresh this page to try again. You won’t be charged twice.']};
 let tries=0;const check=async()=>{let s='error';try{const r=await fetch('/api/order?session_id='+encodeURIComponent(id));if(r.ok){const j=await r.json();s=j.state;$('test').hidden=!j.test;$('mailed').hidden=!j.emails}}catch{}
-if(s==='ready'){$('h').innerHTML='Your life just got <span>a whole lot easier.</span>';$('p').textContent='Thanks for buying AI Video Editor. Setup takes about 2 minutes, and Claude does most of it.';$('dl').href='/api/download?session_id='+encodeURIComponent(id);$('steps').hidden=false;return}
+if(s==='ready'){$('h').innerHTML='Your life just got <span>a whole lot easier.</span>';$('p').textContent='Thanks for buying AI Video Editor. Setup takes about 2 minutes, and your AI app does most of it.';$('dl').href='/api/download?session_id='+encodeURIComponent(id);$('dl2').href=$('dl').href+'&for=chatgpt';$('steps').hidden=false;return}
 [$('h').textContent,$('p').textContent]=say[s]||say.error;if((s==='processing'||s==='error')&&tries++<40)setTimeout(check,s==='error'?3000:15000)};check();
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}catch{getSelection().selectAllChildren($('msg'));$('copy').textContent='Press ⌘C to copy'}setTimeout(()=>$('copy').textContent='Copy message',2500)};
+// Each download shows its own steps. The email's ChatGPT button opens this page with for=chatgpt.
+const all=q=>[...document.querySelectorAll(q)],pick=a=>{all('[data-steps]').forEach(e=>e.hidden=e.dataset.steps!==a);all('[data-app]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===a))};
+all('[data-app]').forEach(b=>b.onclick=()=>pick(b.dataset.app));$('dl').addEventListener('click',()=>pick('claude'));$('dl2').addEventListener('click',()=>pick('chatgpt'));
+if(new URLSearchParams(location.search).get('for')==='chatgpt')pick('chatgpt');
+all('.copy').forEach(b=>b.onclick=async()=>{const m=b.previousElementSibling;try{await navigator.clipboard.writeText(m.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(m);b.textContent='Press ⌘C to copy'}setTimeout(()=>b.textContent='Copy message',2500)});
 }</script></body></html>

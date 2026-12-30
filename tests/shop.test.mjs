@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import Stripe from 'stripe';
-import { buyerEmail, firstName, SETUP } from '../netlify/lib/email.mjs';
+import { buyerEmail, firstName, SETUP, SETUP_CHATGPT } from '../netlify/lib/email.mjs';
 import { readFileSync } from 'node:fs';
 import { checkout, download, handler, liveDeps, order, SALE_ENDS, webhook } from '../netlify/lib/shop.mjs';
 
@@ -86,6 +86,14 @@ test('test mode never hands out the product; live mode does', async () => {
   l.m.set('live/files/reel-editor.zip', 'ZIP');
   const r = await download(get(), l); assert.equal(await r.text(), 'ZIP'); assert.equal(r.headers.get('cache-control'), 'no-store');
 });
+test('each app gets its own file, and anything else gets the Claude one', async () => {
+  const l = setup({ mode: 'live' }); l.m.set('live/files/reel-editor.zip', 'CLAUDE'); l.m.set('live/files/reel-editor-chatgpt.zip', 'GPT');
+  for (const [q, body, name] of [['', 'CLAUDE', 'AI Video Editor.zip'], ['&for=chatgpt', 'GPT', 'AI Video Editor for ChatGPT.zip'], ['&for=claude', 'CLAUDE', 'AI Video Editor.zip'], ['&for=../x', 'CLAUDE', 'AI Video Editor.zip'], ['&for=toString', 'CLAUDE', 'AI Video Editor.zip']]) {
+    const r = await download(new Request(url(`/api/download?session_id=${ID}${q}`)), l);
+    assert.equal(await r.text(), body); assert.ok(r.headers.get('content-disposition').includes(`"${name}"`));
+  }
+  assert.equal((await download(new Request(url(`/api/download?session_id=${ID}&for=chatgpt`)), setup({ mode: 'live', session: { payment_status: 'unpaid' } }))).status, 403);
+});
 test('download limit', async () => {
   const d = setup(); for (let i = 0; i < 10; i++) assert.equal((await download(get(), d)).status, 200);
   assert.equal((await download(get(), d)).status, 403);
@@ -145,7 +153,9 @@ test('unpaid, other products and a missing key send nothing; a failed email is r
 test('names are safe, and page and email give the same setup message', () => {
   assert.equal(firstName('<b>x</b> y'), ''); assert.equal(firstName(null), ''); assert.equal(firstName('jean-luc Picard'), 'Jean-luc'); assert.equal(firstName('McKenna Lee'), 'McKenna');
   assert.match(buyerEmail({ name: '', link: 'https://x/' }).textContent, /^Hi,/);
-  assert.ok(readFileSync('reel-editor/thanks/index.html', 'utf8').includes(SETUP));
+  const page = readFileSync('reel-editor/thanks/index.html', 'utf8'), mail = buyerEmail({ name: '', link: 'https://x/?session_id=1' });
+  for (const m of [SETUP, SETUP_CHATGPT]) { assert.ok(page.includes(m)); assert.ok(mail.textContent.includes(m)); assert.ok(mail.htmlContent.includes(m)); }
+  assert.ok(mail.textContent.includes('https://x/?session_id=1&for=chatgpt')); assert.match(mail.htmlContent, /for=chatgpt"[^>]*>Download for ChatGPT</);
 });
 test('the page only mentions the email when emailing is set up', async () => {
   const d = setup(); assert.equal((await (await order(get(), d)).json()).emails, false);
