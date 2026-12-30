@@ -40,6 +40,7 @@ export async function checkout(req, { stripe, prices, now, mode }) {
     if (!price) throw Object.assign(new Error(`No active one-time USD price of ${amount} cents`), { code: 'no_matching_price.' + found.map((p) => [p.unit_amount, p.currency, p.type, p.active ? 'active' : 'archived'].join('-')).join('.') });
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
+      allow_promotion_codes: true,
       line_items: [{ price: price.id, quantity: 1 }],
       metadata: { product: PRODUCT },
       // Bank payments take days to clear, so no instant download. Still on in Stripe for consulting.
