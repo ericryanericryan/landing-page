@@ -1,7 +1,10 @@
 // AI Video Editor shop. Keys live in Netlify environment variables, never in this file.
 import Stripe from 'stripe';
 import { getStore } from '@netlify/blobs';
-import { sendBuyerEmail } from './email.mjs';
+import { sendBuyerEmail, addToNewsList } from './email.mjs';
+
+// Brevo list "AI Video Editor: news and offers", for buyers who agree to them. null = nobody is added.
+export const NEWS_LIST = 3;
 
 export const SALE_ENDS = Date.parse('2027-01-01T00:00:00-08:00');
 export const PRODUCT = 'reel-editor';
@@ -26,7 +29,7 @@ export function liveDeps(context) {
   if ((mode === 'live') !== (context?.deploy?.context === 'production')) throw new Error(`Refusing a ${mode} key in the "${context?.deploy?.context}" deploy context`);
   return {
     mode, stripe: new Stripe(key), prices: PRICES[mode], webhookSecret: process.env.STRIPE_WEBHOOK_SECRET, brevoKey: process.env.BREVO_API_KEY,
-    store: getStore({ name: 'shop', consistency: 'strong' }), now: Date.now,
+    store: getStore({ name: 'shop', consistency: 'strong' }), now: Date.now, newsList: NEWS_LIST,
   };
 }
 
@@ -105,7 +108,7 @@ export async function download(req, deps) {
   return new Response(file, { headers: { ...secure, 'Content-Type': type, 'Content-Disposition': `attachment; filename="${name}"` } });
 }
 
-export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKey, fetch }) {
+export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKey, newsList, fetch }) {
   if (!webhookSecret) { console.error('STRIPE_WEBHOOK_SECRET is missing'); return text('Not configured', 500); }
   let event;
   try { event = await stripe.webhooks.constructEventAsync(await req.text(), req.headers.get('stripe-signature') || '', webhookSecret); }
@@ -124,6 +127,13 @@ export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKe
       try { await sendBuyerEmail({ session: o, link: `${new URL(req.url).origin}${PAGE}thanks/?session_id=${o.id}`, mode, brevoKey, fetch }); }
       catch (e) { console.error('buyer email failed:', e.message); return text('Email failed', 500); }
       await store.set(sent, '1');
+    }
+    // Live buyers who agreed only. A failure here never blocks the order email or makes Stripe retry;
+    // the choice is saved on the order above, so anyone missed can be added by hand.
+    const listed = `${mode}/listed/${o.id}`;
+    if (mode === 'live' && brevoKey && newsList && o.consent?.promotions === 'opt_in' && !(await store.get(listed))) {
+      try { await addToNewsList({ session: o, listId: newsList, brevoKey, fetch }); await store.set(listed, '1'); }
+      catch (e) { console.error(`order ${o.id} was not added to the news list:`, e.message); }
     }
   }
   return text('ok');

@@ -68,3 +68,16 @@ export async function sendBuyerEmail({ session, link, mode, brevoKey, fetch: sen
   });
   if (!r.ok) throw new Error(`Brevo refused the email (${r.status})`);
 }
+
+// Adds a buyer who left the "news and offers" box ticked to the Brevo list. updateEnabled only adds them to the
+// list if Brevo already knows them; it does not undo an earlier unsubscribe.
+export async function addToNewsList({ session, listId, brevoKey, fetch: send = fetch }) {
+  const email = session.customer_details?.email;
+  if (!email) throw new Error('order has no email address');
+  const r = await send('https://api.brevo.com/v3/contacts', {
+    method: 'POST', signal: AbortSignal.timeout(8000),
+    headers: { 'api-key': brevoKey, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ email, listIds: [listId], updateEnabled: true }),
+  });
+  if (!r.ok) throw new Error(`Brevo refused the contact (${r.status})`);
+}

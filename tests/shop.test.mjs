@@ -120,6 +120,18 @@ test('a live buyer gets one email with their own order link, even if Stripe repe
   assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, [{ email: 'buyer@example.com' }]);
   assert.match(sent[0].htmlContent, /Hi Sarah,/); assert.ok(sent[0].htmlContent.includes('href="https://shop.test/support/"')); assert.ok(sent[0].textContent.includes(`https://shop.test/reel-editor/thanks/?session_id=${ID}`));
 });
+test('only live buyers who agreed join the news list, once, and a failure never hurts the order', async () => {
+  const run = async ({ mode = 'live', promotions = 'opt_in', newsList = 7, contactStatus = 201, times = 1 } = {}) => {
+    const contacts = [], mails = [];
+    const d = { ...setup({ mode }), brevoKey: 'k', newsList, fetch: async (u, o) => { const c = u.endsWith('/contacts'); (c ? contacts : mails).push(JSON.parse(o.body)); return new Response('{}', { status: c ? contactStatus : 201 }); } };
+    for (let i = 0; i < times; i++) assert.equal((await webhook(signed('checkout.session.completed', { ...paid, consent: { promotions } }, { livemode: mode === 'live' }), d)).status, 200);
+    assert.equal(mails.length, 1);
+    return contacts;
+  };
+  assert.deepEqual(await run({ times: 2 }), [{ email: 'buyer@example.com', listIds: [7], updateEnabled: true }]);
+  for (const no of [{ promotions: 'opt_out' }, { promotions: null }, { mode: 'test' }, { newsList: null }]) assert.equal((await run(no)).length, 0);
+  assert.equal((await run({ contactStatus: 401 })).length, 1);
+});
 test('test orders only ever email our own inbox', async () => {
   const d = setup(), sent = mailer(d); await webhook(signed('checkout.session.completed', paid), d);
   assert.deepEqual(sent[0].to, [{ email: 'hello@densitylabs.net' }]);
