@@ -58,6 +58,10 @@ export async function checkout(req, { stripe, prices, now, mode }) {
   }
 }
 
+// Paid in full, or finished with a 100% off code. An unfinished free checkout must not count:
+// Stripe can say "no_payment_required" before the buyer completes the order.
+const settled = (s) => s.payment_status === 'paid' || (s.payment_status === 'no_payment_required' && s.status === 'complete');
+
 // Asks Stripe about the order every time, so nothing in the link itself is trusted.
 async function findOrder(req, { stripe, store, now, mode }) {
   const id = new URL(req.url).searchParams.get('session_id') || '';
@@ -66,7 +70,7 @@ async function findOrder(req, { stripe, store, now, mode }) {
   try { s = await stripe.checkout.sessions.retrieve(id); }
   catch (e) { if (e.statusCode === 404) return { state: 'missing' }; throw e; }
   if (s.metadata?.product !== PRODUCT || s.mode !== 'payment') return { state: 'missing' };
-  if (s.payment_status !== 'paid') return { state: s.status === 'complete' ? 'processing' : 'missing' };
+  if (!settled(s)) return { state: s.status === 'complete' ? 'processing' : 'missing' };
   if (s.payment_intent && await store.get(`${mode}/refunded/${s.payment_intent}`)) return { state: 'refunded' };
   if (now() > s.created * 1000 + DAYS * 864e5) return { state: 'expired' };
   return { state: 'ready', id };
@@ -104,7 +108,7 @@ export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKe
   // Writes are safe to repeat, because Stripe can deliver the same event more than once.
   if (event.type === 'charge.refunded' && o.refunded && o.payment_intent) await store.set(`${mode}/refunded/${o.payment_intent}`, '1');
   if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)
-      && o.metadata?.product === PRODUCT && o.payment_status === 'paid') {
+      && o.metadata?.product === PRODUCT && settled(o)) {
     await store.set(`${mode}/orders/${o.id}`, JSON.stringify({ paid: event.created, amount: o.amount_total }));
     const sent = `${mode}/emailed/${o.id}`;
     if (!brevoKey) console.error('BREVO_API_KEY is missing: buyer was not emailed');

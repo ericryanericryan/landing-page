@@ -48,6 +48,20 @@ test('only paid, recent, matching orders can download', async () => {
   for (const id of ['', '../x', 'cs_test_unknownunknown']) assert.equal(await state(setup(), id), 'missing');
   assert.equal((await download(get(), setup({ session: { payment_status: 'unpaid' } }))).status, 403);
 });
+test('a finished 100% off order downloads and is emailed; an unfinished one is not', async () => {
+  const free = { payment_status: 'no_payment_required', payment_intent: null, amount_total: 0 };
+  assert.equal(await state(setup({ session: free })), 'ready');
+  const l = setup({ mode: 'live', session: free }); l.m.set('live/files/reel-editor.zip', 'ZIP');
+  assert.equal(await (await download(get(), l)).text(), 'ZIP');
+  const open = setup({ session: { ...free, status: 'open' } });
+  assert.equal(await state(open), 'missing'); assert.equal((await download(get(), open)).status, 403);
+  for (const [status, sends] of [['complete', 1], ['open', 0]]) {
+    const mails = [], d = { ...setup({ mode: 'live' }), brevoKey: 'k', fetch: async (...a) => (mails.push(a), new Response('{}', { status: 201 })) };
+    const o = { id: ID, status, ...free, metadata: { product: 'reel-editor' }, customer_details: { email: 'buyer@example.com', name: 'Sam' } };
+    for (let i = 0; i < 2; i++) assert.equal((await webhook(signed('checkout.session.completed', o, { livemode: true }), d)).status, 200);
+    assert.equal(mails.length, sends);
+  }
+});
 test('test mode never hands out the product; live mode does', async () => {
   const d = setup(); d.m.set('live/files/reel-editor.zip', 'ZIP');
   assert.match(await (await download(get(), d)).text(), /Test download/);
