@@ -38,7 +38,7 @@ export async function checkout(req, { stripe, prices, now, mode }) {
     const found = await Promise.all(prices.map((id) => stripe.prices.retrieve(id)));
     const price = found.find((p) => p.active && p.type === 'one_time' && p.currency === 'usd' && p.unit_amount === amount);
     if (!price) throw Object.assign(new Error(`No active one-time USD price of ${amount} cents`), { code: 'no_matching_price.' + found.map((p) => [p.unit_amount, p.currency, p.type, p.active ? 'active' : 'archived'].join('-')).join('.') });
-    const session = await stripe.checkout.sessions.create({
+    const params = {
       mode: 'payment',
       allow_promotion_codes: true,
       line_items: [{ price: price.id, quantity: 1 }],
@@ -48,6 +48,13 @@ export async function checkout(req, { stripe, prices, now, mode }) {
       expires_at: Math.floor(now() / 1000) + 3600,
       success_url: `${origin}${PAGE}thanks/?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${PAGE}`,
+    };
+    // Stripe's own "send me promotional emails" checkbox (US buyers only). It must never cost a sale:
+    // if Stripe refuses the setting, open checkout without it.
+    const session = await stripe.checkout.sessions.create({ ...params, consent_collection: { promotions: 'auto' } }).catch((e) => {
+      if (!/consent_collection|promotion(s|al)/i.test(`${e.param} ${e.message}`)) throw e;
+      console.error('checkout opened without the email checkbox:', e.message);
+      return stripe.checkout.sessions.create(params);
     });
     return go(session.url);
   } catch (e) {
@@ -109,7 +116,7 @@ export async function webhook(req, { stripe, store, webhookSecret, mode, brevoKe
   if (event.type === 'charge.refunded' && o.refunded && o.payment_intent) await store.set(`${mode}/refunded/${o.payment_intent}`, '1');
   if (['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(event.type)
       && o.metadata?.product === PRODUCT && settled(o)) {
-    await store.set(`${mode}/orders/${o.id}`, JSON.stringify({ paid: event.created, amount: o.amount_total }));
+    await store.set(`${mode}/orders/${o.id}`, JSON.stringify({ paid: event.created, amount: o.amount_total, promoEmails: o.consent?.promotions ?? null }));
     const sent = `${mode}/emailed/${o.id}`;
     if (!brevoKey) console.error('BREVO_API_KEY is missing: buyer was not emailed');
     else if (!(await store.get(sent))) {

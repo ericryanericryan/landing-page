@@ -33,6 +33,23 @@ test('sale price before the deadline, regular after, whatever the browser sends'
     assert.deepEqual(d.calls[0].excluded_payment_method_types, ['us_bank_account']);
   }
 });
+test('checkout asks about promotional emails, but still opens if Stripe refuses that setting', async () => {
+  const post = () => new Request(url('/api/checkout'), { method: 'POST' });
+  const ok = setup(); await checkout(post(), ok);
+  assert.equal(ok.calls.length, 1); assert.deepEqual(ok.calls[0].consent_collection, { promotions: 'auto' });
+  const fail = (e) => { const d = setup(); d.stripe.checkout.sessions.create = async (a) => { d.calls.push(a); if (a.consent_collection) throw e; return { url: 'https://checkout.stripe.com/x' }; }; return d; };
+  const refused = fail(Object.assign(new Error('not allowed'), { param: 'consent_collection[promotions]' }));
+  assert.equal((await checkout(post(), refused)).headers.get('location'), 'https://checkout.stripe.com/x');
+  assert.equal(refused.calls.length, 2); assert.equal(refused.calls[1].consent_collection, undefined);
+  const down = fail(new Error('network')); assert.match((await checkout(post(), down)).headers.get('location'), /checkout=error/); assert.equal(down.calls.length, 1);
+});
+test('the order record keeps the buyer\'s promotional email choice', async () => {
+  for (const [consent, want] of [[{ promotions: 'opt_in' }, 'opt_in'], [{ promotions: 'opt_out' }, 'opt_out'], [null, null]]) {
+    const d = setup();
+    await webhook(signed('checkout.session.completed', { id: ID, status: 'complete', payment_status: 'paid', amount_total: 2900, metadata: { product: 'reel-editor' }, consent }), d);
+    assert.equal(JSON.parse(d.m.get(`test/orders/${ID}`)).promoEmails, want);
+  }
+});
 test('no matching price means no checkout', async () => {
   for (const bad of [{ unit_amount: 100 }, { unit_amount: 2900, active: false }, { unit_amount: 2900, currency: 'jpy' }, { unit_amount: 2900, type: 'recurring' }]) {
     const d = setup({ prices: { a: bad } }), r = await checkout(new Request(url('/api/checkout'), { method: 'POST' }), d);
