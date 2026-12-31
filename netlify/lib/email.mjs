@@ -1,7 +1,7 @@
 // The one email a buyer gets after paying. Sent through Brevo; the key lives in Netlify as BREVO_API_KEY.
 export const FROM = { name: 'Eric at Density Labs', email: 'hello@densitylabs.net' };
-export const SETUP_CHATGPT = 'Set up the AI Video Editor for ChatGPT from my Downloads folder. Unzip it if needed, then follow the setup steps in its AGENTS.md.';
-export const SETUP = 'Set up the AI Video Editor from my Downloads folder. Unzip it if needed, then follow the setup steps in its CLAUDE.md.';
+export const SETUP_CHATGPT = 'Set up the AI Video Editor for ChatGPT I just downloaded. Look for its zip or folder here first, then in Downloads, Documents and Desktop. Unzip it if needed, then follow the setup steps in its AGENTS.md.';
+export const SETUP = 'Set up the AI Video Editor I just downloaded. Look for its zip or folder here first, then in Downloads, Documents and Desktop. Unzip it if needed, then follow the setup steps in its CLAUDE.md.';
 
 const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 // Buyers type their own name at checkout, so keep only the first word, and only if it looks like a name.
@@ -24,16 +24,16 @@ export function buyerEmail({ name, link }) {
     subject: 'Your AI Video Editor download',
     htmlContent: `<!DOCTYPE html><html lang="en"><body style="margin:0;background:#f8f8f5"><div style="max-width:560px;margin:0 auto;padding:32px 20px;font:17px/1.6 Helvetica,Arial,sans-serif;color:#222">
 ${p(esc(hi))}${p('You’re 2 minutes away from using the AI Editor.')}
-${p(`First, download the version for the app you use, and leave it in your <b>Downloads</b> folder.<br>${button(link, 'Download for Claude')}${button(gpt, 'Download for ChatGPT')}`)}
+${p(`First, download the version for the app you use, and check which folder it goes to. It’s usually Downloads.<br>${button(link, 'Download for Claude')}${button(gpt, 'Download for ChatGPT')}`)}
 ${p('Then follow the steps for your app:')}
 ${app('If you use Claude')}
 ${list(`${step('Open the Claude desktop app on your Mac. You can get it at <a href="https://claude.com/download" style="color:#111">claude.com/download</a>, and you’ll need a paid Claude plan (Pro or higher).')}
-${step('Click the <b>Code</b> tab and choose your <b>Downloads</b> folder.')}
+${step('Click the <b>Code</b> tab and choose the folder your download went to.')}
 ${step(`Paste this message and send it:<br>${paste(SETUP)}`)}
 ${step('Click <b>Allow</b> when asked, then let Claude guide you.')}`)}
 ${app('If you use ChatGPT (test version)')}
 ${list(`${step('Open the ChatGPT desktop app on your Mac. You can get it at <a href="https://chatgpt.com/download" style="color:#111">chatgpt.com/download</a>. You’ll need a Mac with an Apple chip (M1 or newer), and a paid plan (Plus or higher) works best.')}
-${step('Choose <b>Codex</b>, start a new chat, and open your <b>Downloads</b> folder in it.')}
+${step('Choose <b>Codex</b>, start a new chat, and open the folder your download went to.')}
 ${step(`Paste this message and send it:<br>${paste(SETUP_CHATGPT)}`)}
 ${step('Allow it when asked, then let ChatGPT guide you.')}`)}
 ${p(beta)}
@@ -43,7 +43,7 @@ ${p(after)}${p('Eric')}<p style="margin:28px 0 0;font-size:11px"><a href="${esc(
 
 You’re 2 minutes away from using the AI Editor.
 
-First, download the version for the app you use, and leave it in your Downloads folder.
+First, download the version for the app you use, and check which folder it goes to. It’s usually Downloads.
 
 For Claude:
 ${link}
@@ -55,7 +55,7 @@ IF YOU USE CLAUDE
 
 1. Open the Claude desktop app on your Mac. You can get it at https://claude.com/download, and you’ll need a paid Claude plan (Pro or higher).
 
-2. Click the Code tab and choose your Downloads folder.
+2. Click the Code tab and choose the folder your download went to.
 
 3. Paste this message and send it:
 ${SETUP}
@@ -66,7 +66,7 @@ IF YOU USE CHATGPT
 
 1. Open the ChatGPT desktop app on your Mac. You can get it at https://chatgpt.com/download. You’ll need a Mac with an Apple chip (M1 or newer), and a paid plan (Plus or higher) works best.
 
-2. Choose Codex, start a new chat, and open your Downloads folder in it.
+2. Choose Codex, start a new chat, and open the folder your download went to.
 
 3. Paste this message and send it:
 ${SETUP_CHATGPT}
